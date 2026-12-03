@@ -1,0 +1,38 @@
+/* Responsive content must wrap inside its actual card, including text-based marks. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+main :where(h1,h2,h3,h4,p,strong,em,a,label,legend) { overflow-wrap: anywhere; }
+main :where(.hero-content,.catalog-hero-content,.section-head,.split-head > *,.hero-stats > div) { min-width: 0; max-width: 100%; }
+main :where(.hero-actions,.section-actions) { flex-wrap: wrap; }
+main :where(.hero-actions,.section-actions) .button { min-width: 0; max-width: 100%; white-space: normal; line-height: 1.4; text-align: center; }
+/* Every standards card uses one explicit vertical track at every breakpoint. */
+.focus-framework-group .standard-logo-grid > article {
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: 80px auto minmax(0,1fr) auto;
+  align-content: start; align-items: start; gap: 12px; padding: 20px; min-width: 0; min-height: 0;
+}
+.focus-framework-group .standard-logo-grid > article > * { grid-column: 1; grid-row: auto; min-width: 0; max-width: 100%; margin: 0; }
+.focus-framework-group .standard-logo-grid > article > :first-child { grid-row: 1; align-self: center; justify-self: start; max-width: min(176px,100%); max-height: 76px; }
+.focus-framework-group .standard-logo-grid > article > img { width: auto; height: auto; object-fit: contain; object-position: left center; }
+.focus-framework-group .standard-logo-grid > article > .standard-ref-mark,
+.focus-framework-group .standard-logo-grid > article > .focus-standard-code { width: 100%; min-height: 0; height: auto; align-content: center; }
+.focus-framework-group .standard-logo-grid > article > .focus-standard-code b { font-size: clamp(19px,2vw,23px); line-height: 1.2; overflow-wrap: anywhere; }
+.focus-framework-group .standard-logo-grid > article > strong { font-size: 16px; line-height: 1.4; }
+.focus-framework-group .standard-logo-grid > article > em { font-size: 14px; line-height: 1.55; font-style: normal; }
+.focus-framework-group .standard-logo-grid > article > a { align-self: end; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 1.45; }
+@media(max-width:640px) {
+  html[lang] main > .hero h1,html[lang] main > .catalog-hero h1 { font-size: clamp(30px,7.8vw,36px); line-height: 1.15; }
+  main > .hero > .hero-content,main > .catalog-hero > .catalog-hero-content { width: auto; max-width: none; margin-inline: 20px; }
+  main > .hero .hero-copy,main > .catalog-hero .hero-copy { font-size: 16px; line-height: 1.65; }
+  main :where(.hero-actions) { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  main :where(.hero-actions) .button { width: 100%; min-height: 46px; }
+  .focus-framework-group .standard-logo-grid { grid-template-columns: minmax(0,1fr); }
+  .focus-framework-group .standard-logo-grid > article { grid-template-rows: 76px auto auto auto; }
+  .focus-framework-group .focus-local-grid { grid-auto-rows: 1fr; }
+}
+/* Safari includes the default figure margins when sizing book-cover grid items. */
+.press-detail-cover { margin: 0; min-width: 0; max-width: 100%; }
+.press-detail-cover img { display: block; max-width: 100%; height: auto; }
+@media(max-width:640px) {
+  .journal-home-nav .journal-container { overflow-x: visible; }
+  .journal-home-nav nav { display: flex; flex-wrap: wrap; gap: 6px 18px; width: 100%; min-width: 0; }
+  .journal-home-nav nav a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; }
+}

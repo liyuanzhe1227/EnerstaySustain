@@ -1,0 +1,34 @@
+.enquiry-details { border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 16px; }
+.enquiry-details > summary { padding: 18px 20px; min-height: 56px; font-size: 17px; line-height: 1.4; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+.enquiry .enquiry-details fieldset { border: 0; margin: 0; padding-top: 10px; }
+.enquiry .enquiry-details[hidden] { display: none; }
+.enquiry-details[open] > summary { border-bottom: 1px solid var(--line); }
+.enquiry-selected-service { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.enquiry-selected-service:empty { display: none; }
+.enquiry-upload { padding: 20px; }
+.enquiry .enquiry-upload label { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.enquiry input[type=file] { height: auto; padding: 10px; max-width: 100%; font-size: 14px; }
+.enquiry .enquiry-confirmation { display: grid; grid-template-columns: 22px minmax(0,1fr); grid-template-rows: auto; align-items: start; gap: 12px; margin: 18px 0 0; font-size: 14px; line-height: 1.65; font-weight: 500; }
+.enquiry .enquiry-confirmation input { width: 20px; height: 20px; margin-top: 3px; padding: 0; }
+.enquiry .enquiry-confirmation > span { min-height: 0; line-height: 1.65; }
+.enquiry .enquiry-grid { align-items: start; }
+.enquiry .enquiry-grid input,.enquiry .enquiry-grid select { height: 46px; }
+.enquiry .enquiry-grid textarea { min-height: 112px; }
+.enquiry [hidden] { display: none !important; }
+#enquiry-downloads:empty { display: none; }
+.enquiry button:disabled { opacity: .6; cursor: progress; }
+.enquiry .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+@media(max-width:640px) {
+ .enquiry-details > summary { padding: 16px; font-size: 16px; }
+ .enquiry-upload { padding: 16px; }
+ .enquiry legend { max-width: 100%; white-space: normal; }
+ .enquiry input,.enquiry select,.enquiry textarea { font-size: 16px; }
+ .enquiry .enquiry-actions { grid-template-columns: minmax(0,1fr); }
+}
+/* WebKit can paint long selected-option text outside the native control. */
+.enquiry select {
+  appearance: none; -webkit-appearance: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314241d' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px;
+}
