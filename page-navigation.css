@@ -33,5 +33,5 @@
  .related-page-card {padding:18px;}
  .public-wrap .related-navigation {width:100%;}
 }
-.client-navigation {scroll-margin-top:140px;}
-@media(max-width:640px) {.client-navigation {scroll-margin-top:104px;}}
+.client-navigation,.public-wrap .public-section {scroll-margin-top:44px;}
+@media(max-width:640px) {.client-navigation,.public-wrap .public-section {scroll-margin-top:12px;}}
