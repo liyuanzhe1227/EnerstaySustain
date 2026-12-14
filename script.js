@@ -3653,27 +3653,17 @@ engagementForm?.addEventListener("submit", async (event) => {
   if (submitButton) {
     submitButton.textContent = activeLanguage === "zh" ? submitButton.dataset.busyZh : submitButton.dataset.busyEn;
   }
-  const formData = new FormData(engagementForm);
+  // Continue through FormSubmit's native CAPTCHA flow. A local validation pass
+  // is not confirmation of delivery; do not reset the form or claim receipt.
+  if (status) status.textContent = activeLanguage === "zh"
+    ? "正在前往安全提交页面，请完成验证后发送。"
+    : "Continuing to secure submission. Complete the verification to send.";
   try {
-    const endpoint = engagementForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: formData
-    });
-    if (!response.ok) throw new Error("Submission failed");
-    engagementForm.reset();
-    engagementForm.classList.remove("was-validated");
-    const successKey = engagementForm.dataset.successKey || "form.success";
-    if (status) status.textContent = translations[activeLanguage][successKey];
+    HTMLFormElement.prototype.submit.call(engagementForm);
   } catch (error) {
     if (status) status.textContent = translations[activeLanguage]["form.error"];
-  } finally {
-    submitButton?.setAttribute("aria-busy", "false");
     if (submitButton) submitButton.disabled = false;
-    if (submitButton) {
-      submitButton.textContent = activeLanguage === "zh" ? submitButton.dataset.defaultZh : submitButton.dataset.defaultEn;
-    }
+    submitButton?.setAttribute("aria-busy", "false");
   }
 });
 
@@ -3870,3 +3860,6 @@ Object.assign(translations.zh,{
 Object.assign(translations.en,{"standards.logo.nea": "Carbon Pricing Act reporting and verification.", "standards.logo.edb": "Resource-efficiency grant evidence and endorsement.", "focus.sgls.copy": "Green Label certification administered by SEC.", "focus.nea.link": "NEA programme requirements", "focus.edb.link": "EDB programme information", "focus.sgls.link": "SGLS application pathway"});
 Object.assign(translations.zh,{"standards.logo.nea": "碳定价法排放报告与核查要求。", "standards.logo.edb": "资源效率资助项目的证据与背书要求。", "focus.sgls.copy": "由 SEC 管理的产品绿色标签认证。", "focus.nea.link": "NEA 项目要求", "focus.edb.link": "EDB 项目信息", "focus.sgls.link": "SGLS 申请路径"});
 renderLanguage(localStorage.getItem(languageStorageKey) || "en");
+
+// Keep the printable checklist compatible with the script policy.
+document.querySelector("[data-print-checklist]")?.addEventListener("click", () => window.print());
