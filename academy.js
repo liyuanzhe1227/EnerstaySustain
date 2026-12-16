@@ -21,7 +21,8 @@ function recommend(){
  if(role==='team'&&time==='short')list.unshift(goal==='project'?'CPA2':goal==='cert'?'QM':'SEMI');
  if(role==='team'&&time==='online')list.unshift(goal==='cert'?'COM':'QUAL');
  if(role==='school'&&time==='online')list.unshift(goal==='cert'?'AUD':'AI');
- let arr=[...new Set(list)].slice(0,3).map(k=>{let a=byKey(k);return [a,t('Why it fits · ','推荐理由 · ')+a.querySelector('.pair div .'+t('en','zh')).textContent+' · '+a.querySelector('p:not(.learn) .'+t('en','zh')).textContent]});
+ const why={IMM9:['Develop a student research question over nine days.','用九天完成从研究问题到海报答辩的全过程。'],IMM:['Compare two sites in a short group workshop.','用短期团组工作坊练习两地比较。'],JK:['Use campus data in a short classroom exercise.','用校园数据完成短期实操。'],SCU:['Practise defending your research choices.','适合准备研究展示和答辩。'],EMS:['Practise an environmental audit online, with an exam.','线上练习环境内审，含考试。'],AUD:['Learn sampling and interviews before choosing an audit standard.','先学抽样和访谈，再选体系方向。'],GHG:['Build a reviewable inventory over three days.','三天完成可复核的温室气体清单。'],CERT:['Build a transition plan over five days.','五天完成从核算到转型方案的实操。'],AI:['Explore AI management in short audio lessons.','用音频短课了解 AI 管理体系。'],QUAL:['Evaluate a quality improvement trial at your own pace.','按自己的进度评估改进试点。'],PCF:['Build a product footprint calculation in two days.','用两天完成产品足迹计算。'],OH:['Practise interviews and corrective action review over two days.','两天练习访谈与整改验证。'],QM:['Practise sampling and product traceability over two days.','两天练习抽样和产品追溯。']};
+ let arr=[...new Set(list)].slice(0,3).map(k=>{let a=byKey(k);return [a,t('Why it fits · ','推荐理由 · ')+(why[k]?t(...why[k]):a.querySelector('.pair div .'+t('en','zh')).textContent+' · '+a.querySelector('p:not(.learn) .'+t('en','zh')).textContent)]});
  draw(el('result'),arr);
  if(goal==='cert'&&time!=='online'){const p=document.createElement('p');p.style.gridColumn='1/-1';p.textContent=t('These match your time. Confirm assessment and issuer before enrolling.','以下符合所选时长。证书类型、考核和颁发方需另行确认。');el('result').prepend(p)}
 }
@@ -47,10 +48,10 @@ async function loadCounts(){
  const cache='academy-pdf-counts3';
  try{
  const last=JSON.parse(read(cache)||'null');if(last&&Date.now()-last.time<300000){counts=last.values;rank();return}
- const r=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)});
- if(!r.ok)return;const a=(await r.json()).assets;
- if(a.length<56)return;
- counts=Object.fromEntries(a.filter(v=>v.name.endsWith('.txt')&&v.name!=='sample-test.txt').map(v=>[v.name.slice(0,-4),v.download_count]));rank();localStorage.setItem(cache,JSON.stringify({time:Date.now(),values:counts}))
+ const r=await fetch('https://raw.githubusercontent.com/'+repo+'/academy-metrics/counts.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)});
+ if(!r.ok)return;const a=await r.json();
+ if(Object.keys(a).length<56||!Object.values(a).every(n=>Number.isSafeInteger(n)&&n>=0))return;
+ counts=a;rank();localStorage.setItem(cache,JSON.stringify({time:Date.now(),values:counts}))
  }catch{}
 }
 if(!matchMedia('print').matches)loadCounts();
