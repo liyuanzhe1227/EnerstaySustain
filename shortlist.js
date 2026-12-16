@@ -26,7 +26,12 @@ async function pdf(){
  keys.slice(start,start+7).forEach((k,i)=>{let d=menu[k],y=650+i*134;g.fillStyle='#172b20';line(d.name[lang],y,34,true);line(d.code+'   ·   '+d.duration[lang]+'   ·   '+(d.fees.join(' / ')||t('Quote','询价')),y+46,27);g.fillStyle='#c3c9bc';g.fillRect(80,y+75,1080,2)});
  g.fillStyle='#244f34';line('Enerstay Academy    /    '+new Date().toISOString().slice(0,10)+'    /    zeean@enerstaysustainability.com',1665,24);
  const cover=await doc.embedPng(cv.toDataURL());doc.addPage([595,842]).drawImage(cover,{width:595,height:842,x:0,y:0})}
- for(let k of keys){let f=await fetch(menu[k].pdf[lang]);if(!f.ok)throw Error();let src=await PDFLib.PDFDocument.load(await f.arrayBuffer());doc.addPage((await doc.copyPages(src,[0]))[0])}
+ for(let i=0;i<keys.length;i+=4){
+ const chunk=keys.slice(i,i+4);
+ const docs=await Promise.all(chunk.map(async k=>{const f=await fetch(menu[k].pdf[lang]);if(!f.ok)throw Error();return PDFLib.PDFDocument.load(await f.arrayBuffer())}));
+ for(const src of docs)doc.addPage((await doc.copyPages(src,[0]))[0]);
+ msg.textContent=t('Preparing ','正在合并 ')+(i+chunk.length)+' / '+keys.length
+ }
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));a.download='Enerstay-Plan-'+t('EN','ZH')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg.textContent=t('Ready','已生成')
  }catch{msg.textContent=t('Please retry or download individual PDFs.','请重试，或下载单课 PDF。')}finally{save.disabled=false}
 }

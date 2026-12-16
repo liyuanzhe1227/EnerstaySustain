@@ -36,3 +36,46 @@ main :where(.hero-actions,.section-actions) .button { min-width: 0; max-width: 1
   .journal-home-nav nav { display: flex; flex-wrap: wrap; gap: 6px 18px; width: 100%; min-width: 0; }
   .journal-home-nav nav a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; }
 }
+
+/* Keep two adjoining content sections to one measured gap. Preserve the site heroes. */
+@media screen {
+  main { --content-edge:clamp(22px,2.35vw,34px) }
+  main > section.section,
+  main > .service-process-band > .section,
+  main > .service-boundary-band > .section,
+  main > section.journal-section,
+  main > section.press-section {padding-block:var(--content-edge)}
+  main > section.section + section.section {padding-top:var(--content-edge)}
+  main > .section + section.related-navigation {margin-top:12px;padding-top:22px}
+  main > .section > :last-child:is(p,div,aside,article,details) {margin-bottom:0}
+  main > section.section > :first-child:is(.section-head,.section-kicker) {margin-top:0}
+  main > .coursebody > :is(section.band,#learning-routes,#quiz) {margin-block:34px;padding-top:22px}
+  main > .coursebody > #learning-routes > section {margin-block:0}
+  main > .coursebody > .band > .example > div > p:last-child {margin-bottom:0}
+  main > .coursebody > section:not(.catalog-hero) {margin-block:32px}
+  main > .screen > .split {margin-block:8px 24px}
+  main > .screen > .split section {margin-block:22px}
+  main > .screen > .split > div > section:first-child {margin-top:16px}
+  main > .drawer .find {margin-block:15px}
+  main > .resource-intro .resource-wrap {padding-bottom:var(--content-edge)}
+  main > .journal-hero > .journal-hero-inner,main > .press-hero > .press-hero-inner {padding-bottom:42px}
+}
+@media screen and (max-width:680px){
+  main > .coursebody > :is(section.band,#learning-routes,#quiz) {margin-block:24px;padding-top:18px}
+  main > .coursebody > .band > .example {margin-top:12px;gap:10px}
+  main > .screen > .split section {margin-block:16px}
+}
+@media screen {
+  .resource-page main > .section.resource-body, main > .enquiry {padding-block:var(--content-edge)}
+  main > .public-intro {padding-bottom:var(--content-edge)}
+  main > .related-navigation,main > .contact-strip + .related-navigation {margin-top:14px;padding-top:20px}
+  main > .section .section-head.split-head:last-child {margin-bottom:0}
+  main > .journal-section .journal-publisher-note > :first-child {margin-top:0}
+  main > .section .section-head + :last-child {margin-bottom:0}
+}
+@media screen {
+  main > section#vv-information .vv-nea-deadline:last-child {margin-bottom:0}
+  main > .public-wrap .contact-strip,main > .contact-strip {padding-bottom:24px}
+  main > .section#industry-pathways,main > .journal-section#interest {padding-top:22px}
+  main > .journal-section#archive {padding-bottom:22px}
+}
