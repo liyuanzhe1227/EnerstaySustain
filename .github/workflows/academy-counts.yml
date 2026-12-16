@@ -1,0 +1,32 @@
+name: Academy download totals
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency: academy-download-totals
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Update public course totals on an isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/releases/tags/academy-download-events-v1" > release.json
+          jq -ce '[.assets[] | select(.name != "sample-test.txt" and (.name | test("^[a-z0-9-]+[.]txt$"))) | {key:(.name | sub("[.]txt$";"")), value:.download_count}] | if length >= 56 then from_entries else error("Incomplete release") end' release.json > counts.json
+          git init -q -b academy-metrics
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git ls-remote --exit-code --heads origin academy-metrics; then
+            git fetch -q --depth=1 origin academy-metrics
+            git reset -q --mixed FETCH_HEAD
+          fi
+          git add counts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm 'Refresh aggregate Academy PDF totals'
+          git push origin HEAD:refs/heads/academy-metrics
