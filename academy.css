@@ -66,3 +66,32 @@ main .hero-actions a{box-shadow:none}
 main .pair,main .catalogitem p{font-size:16px}
 @media(max-width:640px){html[lang] main .heading h1,html[lang] main .lead h1{font-size:clamp(30px,7.8vw,36px);line-height:1.15}}
 }
+
+@media screen{
+.site-header .nav span[aria-current]{color:#111;font-weight:700;border-bottom:2px solid currentColor;padding-block:6px}
+main .schoolbrand img{filter:none;mix-blend-mode:normal;object-fit:contain}
+#organisations .schoolbrands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+#organisations .schoolbrands:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#organisations .schoolbrands>*{display:flex;justify-content:center;align-items:stretch;padding:16px 12px;text-align:center;background:white;border:1px solid #ddd;border-radius:8px;min-width:0}
+#organisations .schoolbrand{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:13px;width:100%;margin:0;font-weight:700;font-size:16px}
+#organisations .schoolbrand small{display:block;font-size:14px;font-weight:500;margin-top:5px}
+#organisations .schoolbrand img{height:82px;width:min(190px,95%);padding:0;object-position:center}
+#organisations .schoolbrand img[alt="CUMT"]{width:min(224px,100%)}
+#organisations .category{margin:24px 0 12px}
+main .paths .alt{border-top:1px solid #ddd;padding-top:12px;font-size:14px;color:#454945}
+main .paths a{display:block;scroll-margin-top:145px}
+#team-pack{scroll-margin-top:140px;outline-offset:3px}#team-pack:target,#study-path:target{outline:2px solid #244f34}
+@media(max-width:800px){#organisations .schoolbrands,#organisations .schoolbrands:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#organisations .schoolbrand img{height:64px;width:100%}#organisations .schoolbrand{font-size:14px}#organisations .schoolbrand small{font-size:13px}#organisations .schoolbrands>*{padding:12px 9px}main .paths:has(#study-path:target){scroll-behavior:smooth}}
+}
+
+@media screen{
+html body main .coursebody > :is(section.band,#learning-routes,#quiz){border-block:0}
+html body main :is(.pair,.catalogitem,.cardbase,.kits>div,.paths .alt,.related a,summary,.screen li,.timeline>div,.schoolbrands>*,.workpaper){border-color:#ddd}
+html body main .workpaper{border:1px solid #ddd;box-shadow:none}
+html body main .paths>a{border:1px solid #ddd}
+html body main .coursebody .timeline>div{border-left-width:1px}
+html body main .coursebody #team-pack,html body main .coursebody #study-path{scroll-margin-top:12px}
+html body main .coursebody #register{margin-top:26px}
+html body main .coursebody .band>h2{margin-bottom:16px}
+html body main .pair:last-child{border-bottom:none}
+}

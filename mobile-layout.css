@@ -79,3 +79,19 @@ main :where(.hero-actions,.section-actions) .button { min-width: 0; max-width: 1
   main > .section#industry-pathways,main > .journal-section#interest {padding-top:22px}
   main > .journal-section#archive {padding-bottom:22px}
 }
+
+/* Ordinary sections use space. Structural edges use one neutral rule. */
+@media screen {
+  :root {--site-rule:#ddd}
+  body main > :is(section.section,.service-process-band,.service-boundary-band,.trust-bridge,.public-section,.resource-intro,.press-hero),
+  body main .public-wrap > section.public-section,
+  body main > .coursebody > :is(section.band,#learning-routes,#quiz) {border-block:none}
+  body .site-header,body .site-footer,body main .related-navigation,body main .jump-links,
+  body main :is(.collaboration-network,.partner-group,.directory-group,.vv-public-route,.enquiry-details,.focus-qualifications,.trustmark-boundary-note,.journal-home-nav,.journal-article-list,.journal-card,.journal-policy-links,.journal-publisher-details,.journal-site-entry,.vv-scope-details,.press-registration,fieldset) {border-color:var(--site-rule)}
+  body main :is(.vv-accreditation-panel,.workpaper){border:1px solid var(--site-rule)}
+  body main .related-navigation{border-top:1px solid var(--site-rule)}
+  body main .directory-group + .directory-group{border-top:0}
+  body main .coursebody>.band:first-child{margin-top:0;padding-top:var(--content-edge)}
+  body main .coursebody :is(.timeline>div,.workpaper){border-color:var(--site-rule)}
+  body main :is(.hero-stats,.press-entry-banner,.service-process-list,.trustmark-pilot-status,.journal-issue-meta){border-color:rgba(255,255,255,.24)}
+}
