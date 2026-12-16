@@ -56,7 +56,7 @@ a {
   width: clamp(190px, 17vw, 260px);
   height: auto;
   max-height: none;
-  background: #ffffff;
+  background: transparent;
 }
 
 .footer-brand .brand-logo {

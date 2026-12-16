@@ -1,53 +1,70 @@
-const subjects={"audit": ["Audit & assurance", "审核与鉴证"], "carbon": ["Carbon & climate", "碳管理与气候"], "product": ["Products & industry", "产品与工业"], "online": ["Online learning", "在线学习"], "esg": ["ESG & procurement", "ESG 与采购"], "safety": ["Workplace safety", "职业安全健康"], "study": ["Study programmes", "研学课程"], "partner": ["Partner pathways", "合作课程"]};
-(()=>{
- const doc=document.documentElement, storage='enerstay-language-v3',cache='academy-public-counts-v1';
- const read=(k)=>{try{return localStorage.getItem(k)}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
- const params=new URLSearchParams(location.search);
- const el=id=>document.getElementById(id),list=[...document.querySelectorAll('.catalogitem')],ranking=el('ranking'),topic=el('topic'),query=el('query');
- let zh=(params.get('lang')||read(storage))==='zh', counts=null,failed=false;
- const tr=(en,cn)=>zh?cn:en;
- const slug=a=>a.pathname.split('/').pop().split('.')[0];
- const fmt=n=>Number(n).toLocaleString(zh?'zh-CN':'en');
- function filter(){
-  if(!list.length)return;
-  let visible=0; const clean=v=>v.toLowerCase().replace(/[\s/._:-]/g,'');const needle=clean(query.value);
-  for(const a of list){a.hidden=!!(topic.value&&a.dataset.topic!==topic.value)||!clean(a.textContent+' '+slug(a)).includes(needle);if(!a.hidden)visible++}
-  el('total').textContent=tr(visible+' courses',visible+' 门课程');
- }
- function renderStats(){
-  const label=n=>tr(fmt(n)+' downloads','已下载 '+fmt(n)+' 次');
-  const wait=failed?tr('Download counts are temporarily unavailable.','下载数据暂时不可用。'):tr('Loading download counts…','正在加载下载统计…');
-  document.querySelectorAll('[data-count]').forEach(e=>{const n=counts?.[e.dataset.count];e.textContent=n==null?wait:tr(label(n)+' across both PDFs', '中英文 PDF 合计'+label(n))});
-  if(!ranking)return;
-  ranking.replaceChildren();
-  const best=counts?list.filter(a=>counts[slug(a)]>0).sort((a,b)=>counts[slug(b)]-counts[slug(a)]).slice(0,3):[];
-  if(!best.length){const p=document.createElement('p');p.textContent=counts?tr('The first downloads will appear here.','有下载记录后，这里会显示热门课程。'):wait;ranking.append(p);return}
-  best.forEach((a,i)=>{const link=document.createElement('a'),pos=document.createElement('b'),name=document.createElement('span'),score=document.createElement('small');link.href=a.href;pos.textContent='0'+(i+1);name.textContent=a.querySelector('h3 .'+(zh?'zh':'en')).textContent;score.textContent=label(counts[slug(a)]);name.append(score);link.append(pos,name);ranking.append(link)})
- }
- function language(){
-  doc.lang=zh?'zh-CN':'en';
-  document.title=document.querySelector('h1 .'+(zh?'zh':'en')).textContent+' | Enerstay Academy';
-  if(topic){const last=topic.value;topic.replaceChildren(new Option(tr('All subjects','全部主题'),''));for(const [k,v] of Object.entries(subjects))topic.add(new Option(v[zh?1:0],k));topic.value=last;filter()}
-  renderStats();
- }
- el('lang').onclick=()=>{zh=!zh;write(storage,zh?'zh':'en');const url=new URL(location.href);if(url.searchParams.has('lang')){url.searchParams.set('lang',zh?'zh':'en');history.replaceState(null,'',url)}language()};
- if(query){query.oninput=filter;topic.onchange=filter}
- language();
- async function load(){
-  let last;try{last=JSON.parse(read(cache))}catch{}
-  if(last?.values&&Date.now()-last.time<300000){counts=last.values;renderStats();return}
-  const endpoint='https://api.github.com/repos/liyuanzhe1227/EnerstaySustain/releases/';
-  async function get(path){const r=await fetch(endpoint+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();return r.json()}
-  try{
-   const release=await get('tags/academy-factsheets-v1');
-   let assets=release.assets;
-   if(assets.length<112){assets=[];for(let i=1;i<=3;i++){const page=await get(release.id+'/assets?per_page=100&page='+i);assets.push(...page);if(page.length<100)break}}
-   const values={},seen=new Set();
-   for(const asset of assets){const m=/^Enerstay-([a-z0-9-]+)-(EN|ZH)\.pdf$/.exec(asset.name);if(!m||seen.has(asset.name)||!Number.isSafeInteger(asset.download_count))continue;seen.add(asset.name);values[m[1]]=(values[m[1]]||0)+asset.download_count}
-   if(seen.size<112)throw Error();
-   counts=values;write(cache,JSON.stringify({time:Date.now(),values}));
-  }catch{failed=true}
-  renderStats();
- }
- load();
-})();
+const opts={"route": {"audit": ["Become an internal auditor", "成为内审员"], "carbon": ["Carbon accounting & MRV", "碳核算与 MRV"], "cpa": ["Singapore carbon pricing", "新加坡碳定价合规"], "cbam": ["CBAM export readiness", "CBAM 出口合规"], "esg": ["ESG & reporting", "ESG 与报告"], "safety": ["Workplace safety", "职业安全健康"], "study": ["China–Singapore study", "中新研学"]}, "topic": {"audit": "Management systems & audit|管理体系与审核", "carbon": "Carbon & climate|碳管理与气候", "cpa": "Singapore carbon pricing|新加坡碳定价 CPA", "product": "Products & life cycles|产品与全生命周期", "esg": "ESG, reporting & procurement|ESG、报告与采购", "safety": "Workplace safety & health|职业安全健康", "industry": "Industry & technology|行业与技术", "study": "Study programmes|研学与游学"}, "mode": {"online": "Self-paced online|在线自学", "public": "Public class|公开班", "team": "In-house enquiry|企业内训咨询", "partner": "Partner pathway|合作班次", "study": "Study programme|研学"}, "level": {"start": "Foundation|入门", "practice": "Applied|实务", "advanced": "Advanced|进阶"}, "partner": {"apex": "Apex Nexus|Apex Nexus", "iase": "IASE|IASE", "applus": "Applus+ Assurance Beijing|Applus+ Assurance Beijing", "sp": "Singapore Polytechnic|Singapore Polytechnic", "cumt": "CUMT|CUMT", "siso": "SISO|SISO", "bwg": "BWG Academy|BWG Academy"}, "role": {"work": "Professionals|职场人士", "team": "Team training|企业内训", "school": "Students & faculty|学生和老师"}, "goal": {"cert": "Certificate|了解证书路径", "project": "Deliver a project|做项目", "trend": "Explore a topic|了解趋势"}, "time": {"online": "Self-paced online|线上自学", "short": "1–2 days|短期 1–2 天", "long": "3 days or more|长期 3 天以上"}},paths={"audit": ["AUD", "EMS", "QM", "OH"], "carbon": ["GHG", "PCF", "LCA", "CERT"], "cpa": ["CPA1", "CPA2", "CPA3"], "cbam": ["CBAM", "APM", "APD", "APQ"], "esg": ["ESG", "ISB1", "ISB2", "REP"], "safety": ["OH", "WSHO"], "study": ["IMM", "IMM9"]};
+const el=id=>document.getElementById(id),root=document.documentElement,params=new URLSearchParams(location.search),store='enerstay-language-v3';
+function read(k){try{return localStorage.getItem(k)}catch{}}
+let zh=(params.get('lang')||read(store))==='zh',counts=null,picked=false;
+const t=(a,b)=>zh?b:a, cards=[...(el('cards')?.content||document).querySelectorAll('.catalogitem')],byKey=k=>cards.find(a=>a.dataset.id===k);
+const keys=['topic','route','mode','level','partner'],lib=el('query');
+function filter(save=false){
+ if(!lib)return;
+ const tidy=s=>s.toLowerCase().replace(/[\s/._:-]/g,'');let n=0;
+ let order=paths[el('route').value];
+ cards.forEach(a=>{a.hidden=keys.some(k=>el(k).value&&!a.dataset[k].split(' ').includes(el(k).value))||!tidy(a.dataset.title+' '+a.innerText+' '+a.textContent).includes(tidy(lib.value));if(!a.hidden)n++;a.style.order=order?order.indexOf(a.dataset.id):0});
+ el('total').textContent=t(n+' courses',n+' 门课程');el('empty').hidden=!!n;
+ if(save){let u=new URL(location.href);for(let k of [...keys,'q']){let v=k==='q'?lib.value:el(k).value;v?u.searchParams.set(k,v):u.searchParams.delete(k)}history.replaceState(null,'',u)}
+}
+function draw(box,arr){box.replaceChildren();arr.forEach(([a,reason])=>{const b=a.cloneNode(true);b.hidden=false;b.style.order=0;const r=document.createElement('div');r.className='reason';r.textContent=reason;b.prepend(r);box.append(b)})}
+function recommend(){
+ picked=true;let [role,goal,time]=['role','goal','time'].map(k=>el(k).value);
+ const bank={online:{cert:'EMS AUD TRANS',project:'QUAL AUD COM',trend:'AI TRANS COM'},short:{cert:'OH QM PCF',project:'PCF OH CBAM',trend:'ESG CCUS CMT'},long:{cert:'CERT GHG EPD',project:'GHG EPD CERT',trend:'CERT GHG'}};
+ let list=bank[time][goal].split(' ');
+ if(role==='school'&&time!=='online')list=[...(time==='short'?['IMM','JK','SCU']:['IMM9']),...list];
+ if(role==='team'&&time==='short')list.unshift(goal==='project'?'CPA2':goal==='cert'?'QM':'SEMI');
+ if(role==='team'&&time==='online')list.unshift(goal==='cert'?'COM':'QUAL');
+ if(role==='school'&&time==='online')list.unshift(goal==='cert'?'AUD':'AI');
+ let arr=[...new Set(list)].slice(0,3).map(k=>{let a=byKey(k);return [a,t('Why it fits · ','推荐理由 · ')+a.querySelector('.pair div .'+t('en','zh')).textContent+' · '+a.querySelector('p:not(.learn) .'+t('en','zh')).textContent]});
+ draw(el('result'),arr);
+ if(goal==='cert'&&time!=='online'){const p=document.createElement('p');p.style.gridColumn='1/-1';p.textContent=t('These match your time. Confirm assessment and issuer before enrolling.','以下符合所选时长。证书类型、考核和颁发方需另行确认。');el('result').prepend(p)}
+}
+function rank(){
+ if(!counts)return;
+ document.querySelectorAll('[data-count]').forEach(a=>{const n=counts[a.dataset.count];if(n>0)a.textContent=t(n+' PDF downloads','PDF 下载 '+n+' 次')});
+ if(!el('popular'))return;
+ let best=cards.filter(a=>counts[a.dataset.slug]>0).sort((a,b)=>counts[b.dataset.slug]-counts[a.dataset.slug]).slice(0,6);
+ el('popular').parentElement.hidden=!best.length;draw(el('popular'),best.map(a=>[a,t('PDF downloads · ','PDF 下载次数 · ')+counts[a.dataset.slug]]))
+}
+function language(){
+ root.lang=t('en','zh-CN');document.title=document.querySelector('h1 .'+t('en','zh')).textContent+' | Enerstay Academy';
+ for(const [k,o] of Object.entries(opts)){const e=el(k);if(!e)continue;let v=e.options.length?e.value:params.get(k);e.replaceChildren();if(lib)e.add(new Option(t('All','全部'),''));for(let [key,label] of Object.entries(o)){if(typeof label==='string')label=label.split('|');e.add(new Option(t(...label),key))}if(Object.hasOwn(o,v))e.value=v}
+ filter();if(picked)recommend();rank()
+}
+if(lib){lib.value=params.get('q')||'';lib.oninput=()=>filter(true);keys.forEach(k=>el(k).onchange=()=>filter(true));el('reset').onclick=()=>{lib.value='';keys.forEach(k=>el(k).value='');filter(true)};el('filters').onclick=()=>document.querySelector('.drawer').classList.add('open');el('done').onclick=()=>document.querySelector('.drawer').classList.remove('open')}
+if(el('quiz')){document.querySelectorAll('.role').forEach(a=>a.onclick=()=>{el('role').value=a.classList[1];el('time').value=a.classList.contains('school')?'long':a.classList.contains('team')?'short':'online';el('goal').value=a.classList.contains('work')?'cert':'project';recommend()});el('recommend').onclick=recommend;for(let k of ['time','role','goal'])el(k).onchange=()=>{if(picked)recommend()};if(location.hash==='#roles')el('roles').open=true;document.querySelectorAll('a[href$="#roles"]').forEach(a=>a.onclick=()=>el('roles').open=true)}
+el('lang').onclick=()=>{zh=!zh;language();const u=new URL(location.href);u.searchParams.set('lang',t('en','zh'));history.replaceState(null,'',u)};
+language();try{localStorage.setItem(store,t('en','zh'))}catch{}
+el('lang').addEventListener('click',()=>{try{localStorage.setItem(store,t('en','zh'))}catch{}})
+const repo='liyuanzhe1227/EnerstaySustain',tag='academy-download-events-v1';
+async function loadCounts(){
+ const cache='academy-pdf-counts3';
+ try{
+ const last=JSON.parse(read(cache)||'null');if(last&&Date.now()-last.time<300000){counts=last.values;rank();return}
+ const r=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7500)});
+ if(!r.ok)return;const a=(await r.json()).assets;
+ if(a.length<56)return;
+ counts=Object.fromEntries(a.filter(v=>v.name.endsWith('.txt')&&v.name!=='sample-test.txt').map(v=>[v.name.slice(0,-4),v.download_count]));rank();localStorage.setItem(cache,JSON.stringify({time:Date.now(),values:counts}))
+ }catch{}
+}
+if(!matchMedia('print').matches)loadCounts();
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('.pdf');if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();if(a.ariaBusy==='true')return;a.ariaBusy='true';
+ try{
+ const r=await fetch(a.href);if(!r.ok||!r.headers.get('content-type')?.includes('application/pdf'))throw Error();
+ const blob=await r.blob();if(!blob.size)throw Error();const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=a.pathname.split('/').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ const slug=a.closest('[data-slug]')?.dataset.slug||document.querySelector('[data-count]')?.dataset.count;
+ if(slug&&location.hostname==='www.enerstaysustainability.com')fetch('https://github.com/'+repo+'/releases/download/'+tag+'/'+slug+'.txt',{cache:'no-store',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+ }catch{location.assign(a.href)}finally{a.ariaBusy='false'}
+})
+if(el('quiz')){
+ const legacy={'#online-learning':'mode=online','#carbon-mrv':'route=carbon','#iase-programmes':'partner=iase','#cpa-programmes':'route=cpa','#industry-practice':'topic=industry','#markets-immersion':'route=study','#collaboration':'partner=applus','#sp-programmes':'partner=sp','#study-programmes':'route=study','#bwg-programmes':'partner=bwg','#wsh-professional-community':'topic=safety','#academy-catalog':'','#standards-lineage':'q=14068'};
+ if(Object.hasOwn(legacy,location.hash))location.replace('course-library.html?'+legacy[location.hash])
+}
