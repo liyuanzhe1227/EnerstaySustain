@@ -34,7 +34,7 @@ function rank(){
  el('popular').parentElement.hidden=!best.length;draw(el('popular'),best.map(a=>[a,t('PDF downloads · ','PDF 下载次数 · ')+counts[a.dataset.slug]]))
 }
 function language(){
- root.lang=t('en','zh-CN');document.title=document.querySelector('h1 .'+t('en','zh')).textContent+' | Enerstay Academy';
+ root.lang=t('en','zh-CN');try{renderLanguage(t('en','zh'))}catch{};document.title=document.querySelector('h1 .'+t('en','zh')).textContent+' | Enerstay Academy';
  for(const [k,o] of Object.entries(opts)){const e=el(k);if(!e)continue;let v=e.options.length?e.value:params.get(k);e.replaceChildren();if(lib)e.add(new Option(t('All','全部'),''));for(let [key,label] of Object.entries(o)){if(typeof label==='string')label=label.split('|');e.add(new Option(t(...label),key))}if(Object.hasOwn(o,v))e.value=v}
  filter();if(picked)recommend();rank()
 }
@@ -61,7 +61,7 @@ document.addEventListener('click',async e=>{
  try{
  const r=await fetch(a.href);if(!r.ok||!r.headers.get('content-type')?.includes('application/pdf'))throw Error();
  const blob=await r.blob();if(!blob.size)throw Error();const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=a.pathname.split('/').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
- const slug=a.closest('[data-slug]')?.dataset.slug||document.querySelector('[data-count]')?.dataset.count;
+ try{sessionStorage.setItem('academy-recent-pdf',link.download)}catch{};const slug=a.closest('[data-slug]')?.dataset.slug||document.querySelector('[data-count]')?.dataset.count;
  if(slug&&location.hostname==='www.enerstaysustainability.com')fetch('https://github.com/'+repo+'/releases/download/'+tag+'/'+slug+'.txt',{cache:'no-store',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
  }catch{location.assign(a.href)}finally{a.ariaBusy='false'}
 })
@@ -69,3 +69,15 @@ if(el('quiz')){
  const legacy={'#online-learning':'mode=online','#carbon-mrv':'route=carbon','#iase-programmes':'partner=iase','#cpa-programmes':'route=cpa','#industry-practice':'topic=industry','#markets-immersion':'route=study','#collaboration':'partner=applus','#sp-programmes':'partner=sp','#study-programmes':'route=study','#bwg-programmes':'partner=bwg','#wsh-professional-community':'topic=safety','#academy-catalog':'','#standards-lineage':'q=14068'};
  if(Object.hasOwn(legacy,location.hash))location.replace('course-library.html?'+legacy[location.hash])
 }
+const pickedCourse=params.get('course'),src=params.get('src');
+const cleanCode=v=>/^[A-Za-z0-9-]{1,40}$/.test(v||'')?v:'';
+const form=el('interest');
+if(form){
+ const tr=byKey(pickedCourse);if(tr)form.elements.course.value=tr.querySelector('h3 .'+t('en','zh')).textContent;
+ form.elements.source.value=cleanCode(src)||'training';
+ const lastPDF=()=>{try{return sessionStorage.getItem('academy-recent-pdf')||''}catch{return ''}};
+ form.addEventListener('submit',()=>form.elements.recent_pdf.value=lastPDF());
+ document.querySelectorAll('a[href="training.html#register"]').forEach(a=>a.setAttribute('href','#register'));
+}
+if(src)document.querySelectorAll('a[href*="training.html?course="]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('src',cleanCode(src));a.href=u.href});
+document.querySelectorAll('a[href*="downloads/guides/"]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('academy-recent-pdf',a.pathname.split('/').pop())}catch{}}));
