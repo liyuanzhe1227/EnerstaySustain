@@ -2,7 +2,14 @@ const menu={"OH": {"name": ["ISO 45001 Internal Auditor", "ISO 45001 职业健�
 (()=>{
 const items=[...document.querySelectorAll('#mylist ~ .listing [data-pick]')],save=el('save'),msg=el('pdfmsg');
 const vals=()=>items.filter(x=>x.checked).map(x=>x.dataset.pick);
-function sync(){let n=vals().length;el('selected').textContent=t(n+' selected','已选 '+n+' 门');save.disabled=!n;msg.textContent=''}
+const storeName='enerstay-plan-v1';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(storeName)||'[]')}catch{}
+const add=params.get('pick')==='path'&&Object.hasOwn(paths,params.get('route'))?paths[params.get('route')]:[];
+for(const item of items)item.checked=(Array.isArray(saved)&&saved.includes(item.dataset.pick))||add.includes(item.dataset.pick);
+if(add.length){const url=new URL(location.href);url.searchParams.delete('pick');history.replaceState(null,'',url)}
+function sync(){try{localStorage.setItem(storeName,JSON.stringify(vals()))}catch{}
+for(const el of document.querySelectorAll('.listing [data-pick]')){el.closest('.catalogitem').classList.toggle('picked7',el.checked);el.closest('.card7').querySelector('summary').dataset.selected=el.checked?'✓ ':''}
+let n=vals().length;el('selected').textContent=t(n+' selected','已选 '+n+' 门');save.disabled=!n;msg.textContent=''}
 el('lang').addEventListener('click',sync);items.forEach(x=>x.onchange=sync);el('wipe').onclick=()=>{items.forEach(x=>x.checked=false);sync()};sync();
 const num=(n,m)=>n===m?n:n+'–'+m;
 async function pdf(){

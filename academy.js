@@ -86,3 +86,13 @@ function guideLanguage(){
  if(el('quiz'))document.querySelector('meta[name=description]').content=t('Try a shift audit, compare seven learning paths and plan your next course with fees, certificates and downloadable guides.','试做一份替班审核底稿，比较七条学习路径的天数、费用与证书安排，下载个人选课、企业预算和研学审批手册。')
 }
 guideLanguage();el('lang').addEventListener('click',guideLanguage);
+
+if(form){
+ const courseField=form.elements.course;
+ const updateCourse=()=>{
+  const match=cards.find(card=>[...card.querySelectorAll('h3 span')].some(s=>s.textContent.trim()===courseField.value.trim()));
+  form.elements.course_code.value=match?.querySelector('.eyeline')?.textContent.split('·')[0].trim()||'';
+ };
+ updateCourse();courseField.addEventListener('input',updateCourse);
+ form.addEventListener('submit',updateCourse);
+}
