@@ -234,3 +234,8 @@ body.academy-page main .teacher7{font-size:14px}
 }
 @media screen{.card7 summary:after{content:attr(data-selected);color:#14624e;margin-left:5px}.picked7{box-shadow:inset 0 0 0 2px #236952}}
 @media screen and (max-width:680px){body.academy-page main .path7 .pathgroup{flex:0 0 88%;scroll-snap-align:start}}
+@media screen{
+body.academy-page main .rank-links{display:grid;margin-top:14px}
+body.academy-page main .rank-links>a{border-top:1px solid #ddd;display:flex;gap:8px 24px;justify-content:space-between;align-items:center;min-height:52px;padding:12px 0;font-size:16px;color:#171f1c;flex-wrap:wrap}
+.rank-links strong{font-size:14px;color:#235746}
+}

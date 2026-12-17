@@ -10,9 +10,10 @@ function filter(save=false){
  let order=paths[el('route').value];
  cards.forEach(a=>{a.hidden=keys.some(k=>el(k).value&&!a.dataset[k].split(' ').includes(el(k).value))||!tidy(a.dataset.title+' '+a.innerText+' '+a.textContent).includes(tidy(lib.value));if(!a.hidden)n++;a.style.order=order?order.indexOf(a.dataset.id):0});
  el('total').textContent=t(n+' courses',n+' 门课程');el('empty').hidden=!!n;
+ if(el('popular'))el('popular').parentElement.hidden=!el('popular').children.length||n!==cards.length;
  if(save){let u=new URL(location.href);for(let k of [...keys,'q']){let v=k==='q'?lib.value:el(k).value;v?u.searchParams.set(k,v):u.searchParams.delete(k)}history.replaceState(null,'',u)}
 }
-function draw(box,arr){box.replaceChildren();arr.forEach(([a,reason])=>{const b=a.cloneNode(true);b.hidden=false;b.style.order=0;const r=document.createElement('div');r.className='reason';r.textContent=reason;b.prepend(r);box.append(b)})}
+function draw(box,arr){box.replaceChildren();arr.forEach(([a,reason])=>{const b=a.cloneNode(true);b.hidden=false;b.style.order=0;b.querySelector('.choose')?.remove();const r=document.createElement('div');r.className='reason';r.textContent=reason;b.prepend(r);box.append(b)})}
 function recommend(){
  picked=true;let [role,goal,time]=['role','goal','time'].map(k=>el(k).value);
  const bank={online:{cert:'EMS AUD TRANS',project:'QUAL AUD COM',trend:'AI TRANS COM'},short:{cert:'OH QM PCF',project:'PCF OH CBAM',trend:'ESG CCUS CMT'},long:{cert:'CERT GHG EPD',project:'GHG EPD CERT',trend:'CERT GHG'}};
@@ -30,8 +31,15 @@ function rank(){
  if(!counts)return;
  document.querySelectorAll('[data-count]').forEach(a=>{const n=counts[a.dataset.count];if(n>0)a.textContent=t(n+' PDF downloads','PDF 下载 '+n+' 次')});
  if(!el('popular'))return;
- let best=cards.filter(a=>counts[a.dataset.slug]>0).sort((a,b)=>counts[b.dataset.slug]-counts[a.dataset.slug]).slice(0,6);
- el('popular').parentElement.hidden=!best.length;draw(el('popular'),best.map(a=>[a,t('PDF downloads · ','PDF 下载次数 · ')+counts[a.dataset.slug]]))
+ let best=cards.filter(a=>counts[a.dataset.slug]>0).sort((a,b)=>counts[b.dataset.slug]-counts[a.dataset.slug]).slice(0,3);
+ const box=el('popular');
+ box.className='rank-links';box.replaceChildren();
+ for(const item of best){
+  const link=item.querySelector('h3 a').cloneNode(true),value=document.createElement('strong');
+  value.textContent=t(counts[item.dataset.slug]+' PDF downloads','PDF 下载 '+counts[item.dataset.slug]+' 次');
+  link.append(value);box.append(link)
+ }
+ box.parentElement.hidden=!best.length||!!(lib&&cards.some(item=>item.hidden));
 }
 function language(){
  root.lang=t('en','zh-CN');try{renderLanguage(t('en','zh'))}catch{};document.title=(el('quiz')?t('Audit, carbon, ESG and safety training','审核、碳管理、ESG 与职业安全培训'):document.querySelector('h1 .'+t('en','zh')).textContent)+' | Enerstay Academy';
