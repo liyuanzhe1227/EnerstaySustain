@@ -130,3 +130,10 @@ body.academy-page main .home8 #register .example{gap:12px}
 }
 @media(max-width:700px){.course8 dl>div:last-child{grid-column:1/-1}}
 body.academy-page main .home8 :is(#learning-routes,#quiz){border-top:0;margin:0}
+.people9{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:12px}
+body.academy-page main .people9 a{color:white;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.sr9{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.routes8 th:nth-child(1){width:20%}.routes8 th:nth-child(2){width:13%}.routes8 th:nth-child(3){width:23%}.routes8 th:nth-child(4){width:10%}.routes8 th:nth-child(5){width:22%}
+.dates8 th:first-child{width:50%}.dates8 th:nth-child(2){width:20%}.dates8 th:nth-child(3){width:auto}
+@media(max-width:760px){body.academy-page main .dates8 td:last-child>div{font-weight:700;color:var(--accent8)}.dates8 td:nth-child(2){display:none}.people9{gap:5px 16px}}
+@media(max-width:960px){body.academy-page main .info8{display:grid;grid-template-columns:1fr auto;gap:8px 12px}.info8>span{grid-column:1/-1;grid-row:2;font-weight:450;line-height:1.65}.info8>a:last-child{grid-area:1/2}}

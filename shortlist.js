@@ -4,7 +4,7 @@ const items=[...document.querySelectorAll('#mylist ~ .listing [data-pick]')],sav
 const vals=()=>items.filter(x=>x.checked).map(x=>x.dataset.pick);
 const storeName='enerstay-plan-v1';
 let saved=[];try{saved=JSON.parse(localStorage.getItem(storeName)||'[]')}catch{}
-const add=params.get('pick')==='path'&&Object.hasOwn(paths,params.get('route'))?paths[params.get('route')]:[];
+const bundles9={"audit": ["AUD", "EMS"], "carbon": ["GHG", "PCF", "CERT"], "cpa": ["CPA1", "CPA2", "CPA3"], "cbam": ["CBAM"], "esg": ["ESG", "ISB1", "ISB2"], "safety": ["OH", "WSHO"], "assurance": ["VER", "CAS"], "study": ["IMM"]};const key9=params.get('bundle')||params.get('route');const add=params.get('pick')==='path'&&Object.hasOwn(bundles9,key9)?bundles9[key9]:[];
 for(const item of items)item.checked=(Array.isArray(saved)&&saved.includes(item.dataset.pick))||add.includes(item.dataset.pick);
 if(add.length){const url=new URL(location.href);url.searchParams.delete('pick');history.replaceState(null,'',url)}
 function sync(){try{localStorage.setItem(storeName,JSON.stringify(vals()))}catch{}

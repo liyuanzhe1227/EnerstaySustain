@@ -49,7 +49,7 @@ function rank(){
  }
  for(const tr of document.querySelectorAll('tr[data-route8]')){
   const k=tr.dataset.route8;
-  if(!best.some(a=>paths[k].includes(a.dataset.id)))continue;
+  if(!best.some(a=>(paths[k]||["VER","CAS"]).includes(a.dataset.id)))continue;
   let badge=tr.querySelector('.popular8');if(!badge){badge=document.createElement('span');badge.className='popular8';tr.querySelector('strong').after(badge)}
   badge.textContent=t('Top downloads','热门下载')
  }
@@ -105,7 +105,7 @@ if(src)document.querySelectorAll('a[href*="training.html?course="]').forEach(a=>
 document.querySelectorAll('a[href*="downloads/guides/"]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('academy-recent-pdf',a.pathname.split('/').pop())}catch{}}));
 function guideLanguage(){
  document.querySelectorAll('a[data-guide]').forEach(a=>{a.href='downloads/guides/'+a.dataset.guide+'-'+t('EN','ZH')+'.pdf';a.hreflang=t('en','zh')})
- if(el('quiz'))document.querySelector('meta[name=description]').content=t('Try a shift audit, compare seven learning paths and plan your next course with fees, certificates and downloadable guides.','试做一份替班审核底稿，比较七条学习路径的天数、费用与证书安排，下载个人选课、企业预算和研学审批手册。')
+ if(el('quiz'))document.querySelector('meta[name=description]').content=t('Try a shift audit, compare eight learning paths and plan your next course with fees, certificates and downloadable guides.','试做一份替班审核底稿，比较八条学习路径的天数、费用与证书安排，下载个人选课、企业预算和研学审批手册。')
 }
 guideLanguage();el('lang').addEventListener('click',guideLanguage);
 
@@ -133,3 +133,4 @@ if(form){
 }
 if(location.hash==='#quiz'&&el('quiz'))el('quiz').open=true;
 if(location.hash==='#credential-example'&&el('credential-example'))el('credential-example').open=true;
+document.querySelector('.team9')?.addEventListener('click',()=>{if(!form.elements.course.value){form.elements.course.value=t('In-house training quote','企业内训报价');form.elements.course.dispatchEvent(new Event('input'))}});
