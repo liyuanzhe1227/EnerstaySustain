@@ -129,3 +129,4 @@ body.academy-page main .home8 .workpaper{padding:16px}
 body.academy-page main .home8 #register .example{gap:12px}
 }
 @media(max-width:700px){.course8 dl>div:last-child{grid-column:1/-1}}
+body.academy-page main .home8 :is(#learning-routes,#quiz){border-top:0;margin:0}
