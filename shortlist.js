@@ -12,6 +12,22 @@ if(add.length){const url=new URL(location.href);url.searchParams.delete('pick');
 const enquire10=document.createElement('a');enquire10.className='ask10';el('mylist').after(enquire10);
 const list10=document.createElement('div');list10.id='picks10';el('mylist').after(list10);
 let order10=[...new Set([...(Array.isArray(saved)?saved:[]),...add])];
+const {fee,url:marketURL,current}=window.academyFees;
+const subtotal=document.createElement('div');subtotal.className='subtotal15';subtotal.setAttribute('aria-live','polite');list10.after(subtotal);
+function sumFees(keys,currency){
+ const groups=new Map();let missing=0;
+ for(const k of keys){
+  const price=fee(menu[k],currency);
+  if(!price){missing++;continue}
+  const [unit,x]=price.replaceAll(',','').split(' '),[a,b]=x.split('–').map(Number);
+  const g=groups.get(unit)||[0,0];g[0]+=a;g[1]+=b??a;groups.set(unit,g);
+ }
+ const fmt=x=>x.toLocaleString('en-US');
+ const lines=[...groups].sort(([a],[b])=>a===currency?-1:b===currency?1:a.localeCompare(b)).map(([c,[a,b]])=>c+' '+fmt(a)+(a===b?'':'–'+fmt(b)));
+ if(missing)lines.push(t(missing+' by quotation',missing+' 门需询价'));
+ return lines.join('  ·  ');
+}
+document.addEventListener('academyfees',sync);
 function sync(){
  order10=[...new Set([...order10.filter(k=>items.some(i=>i.checked&&i.dataset.pick===k)),...vals()])];
  items.sort((a,b)=>order10.indexOf(a.dataset.pick)-order10.indexOf(b.dataset.pick));
@@ -22,42 +38,41 @@ function sync(){
  for(const item of items.filter(x=>x.checked)){
  const k=item.dataset.pick,v=menu[k],a=document.createElement('a'),span=document.createElement('span'),b=document.createElement('button');
  a.href=item.closest('article').querySelector('h3 a').href;
- a.textContent=v.name[zh?1:0];b.textContent='×';b.setAttribute('aria-label',t('Remove ','移除')+a.textContent);
+ a.textContent=v.name[zh?1:0]+' · '+(fee(v)||t('Quote','询价'));b.textContent='×';b.setAttribute('aria-label',t('Remove ','移除')+a.textContent);
  b.onclick=()=>{item.checked=false;sync()};span.append(a,b);list10.append(span)
  }
 try{localStorage.setItem(storeName,JSON.stringify(vals()))}catch{}
 for(const el of document.querySelectorAll('.listing [data-pick]')){el.closest('.catalogitem').classList.toggle('picked7',el.checked);el.closest('.card7').querySelector('summary').dataset.selected=el.checked?'✓ ':''}
-let n=vals().length;el('selected').textContent=t(n+' selected','已选 '+n+' 门');save.disabled=!n;msg.textContent=''}
+let n=vals().length;subtotal.hidden=!n;subtotal.textContent=n?t('Per person · ','每人小计 · ')+sumFees(vals(),current()):'';el('selected').textContent=t(n+' selected','已选 '+n+' 门');save.disabled=!n;msg.textContent=''}
 el('lang').addEventListener('click',sync);items.forEach(x=>x.onchange=sync);el('wipe').onclick=()=>{items.forEach(x=>x.checked=false);sync()};sync();
 const num=(n,m)=>n===m?n:n+'–'+m;
 async function pdf(){
- let keys=vals(),lang=zh?1:0;if(!keys.length)return;
+ const currency=current();let keys=vals(),lang=zh?1:0;if(!keys.length)return;
  save.disabled=true;msg.textContent=t('Preparing…','正在生成…');
  try{
  if(!window.PDFLib)await new Promise((done,fail)=>{const s=document.createElement('script');s.src='/academy-pdf.min.js';s.onload=done;s.onerror=fail;document.head.append(s)});
  const doc=await PDFLib.PDFDocument.create();doc.setTitle(t('My Enerstay learning plan','我的 Enerstay 学习清单'));
- let days=0,end=0,lessons=0,unknown=0,prices={},missing=0;
+ let days=0,end=0,lessons=0,unknown=0;
  for(let k of keys){const v=menu[k];let m=v.duration[0].match(/^(\d+)(?:–(\d+))? (days?|lessons)/);if(!m)unknown++;else if(m[3]==='lessons')lessons+=+m[1];else{days+=+m[1];end+=+(m[2]||m[1])}
- if(!v.fees.length)missing++;
- for(let f of v.fees){let [c,x]=f.replaceAll(',','').split(' '),[a,b]=x.split('–').map(Number);let sum=prices[c]??=[0,0,0];sum[0]+=a;sum[1]+=b??a;sum[2]++}}
+ }
  const lines=[t('Total classroom days','授课天数合计')+'  '+num(days,end)+'     '+t('Online lessons','自学课次')+'  '+lessons+'     '+t('Duration pending','时长待定')+'  '+unknown,
- ...Object.entries(prices).map(([c,[a,b,n]])=>c+'  '+num(a,b)+'    '+t('for '+n+' listed courses','涵盖 '+n+' 门有该币种报价的课程')),
- t(missing+' courses need quotes. Compare currencies separately.',missing+' 门需询价。各币种仅为对应市场小计，请勿相加。'),
+ t('Per person · ','每人小计 · ')+sumFees(keys,currency),
+ t('Single-market fees stay in their original currency. No conversion is applied.','仅有单一币种报价的课程保留原价。各币种分别计算，不做汇率换算。'),
  t('Per person. Dates on request. Counts include every selection.','每人参考费用，开班时间待确认。总时长按全部勾选课程累加。')];
  for(let start=0;start<keys.length;start+=7){
  const cv=document.createElement('canvas');cv.width=1240;cv.height=1754;let g=cv.getContext('2d');g.fillStyle='#faf8f2';g.fillRect(0,0,1240,1754);g.fillStyle='#244f34';
  const line=(s,y,size=29,b=false)=>{g.font=(b?'bold ':'')+size+'px Arial,"PingFang SC",sans-serif';g.fillText(s,80,y,1080)};
  g.drawImage(document.querySelector('.site-header .brand-logo'),72,46,300,91);line(t('My course shortlist','我的选课清单'),230,58,true);lines.forEach((s,i)=>line(s,313+47*i,29));
- keys.slice(start,start+7).forEach((k,i)=>{let d=menu[k],y=650+i*134;g.fillStyle='#172b20';line(d.name[lang],y,34,true);line(d.code+'   ·   '+d.duration[lang]+'   ·   '+(d.fees.join(' / ')||t('Quote','询价')),y+46,27);g.fillStyle='#c3c9bc';g.fillRect(80,y+75,1080,2)});
+ keys.slice(start,start+7).forEach((k,i)=>{let d=menu[k],y=650+i*134;g.fillStyle='#172b20';line(d.name[lang],y,34,true);line(d.code+'   ·   '+d.duration[lang]+'   ·   '+(fee(d,currency)||t('Quote','询价')),y+46,27);g.fillStyle='#c3c9bc';g.fillRect(80,y+75,1080,2)});
  g.fillStyle='#244f34';line('Enerstay Academy    /    '+new Date().toISOString().slice(0,10)+'    /    zeean@enerstaysustainability.com',1665,24);
  const cover=await doc.embedPng(cv.toDataURL());doc.addPage([595,842]).drawImage(cover,{width:595,height:842,x:0,y:0})}
  for(let i=0;i<keys.length;i+=4){
  const chunk=keys.slice(i,i+4);
- const docs=await Promise.all(chunk.map(async k=>{const f=await fetch('/'+menu[k].pdf[lang]);if(!f.ok)throw Error();return PDFLib.PDFDocument.load(await f.arrayBuffer())}));
+ const docs=await Promise.all(chunk.map(async k=>{const f=await fetch('/'+(menu[k].fees.length>1?marketURL(menu[k].pdf[lang],currency):menu[k].pdf[lang]));if(!f.ok)throw Error();return PDFLib.PDFDocument.load(await f.arrayBuffer())}));
  for(const src of docs)doc.addPage((await doc.copyPages(src,[0]))[0]);
  msg.textContent=t('Preparing ','正在合并 ')+(i+chunk.length)+' / '+keys.length
  }
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));a.download='Enerstay-Plan-'+t('EN','ZH')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg.textContent=t('Ready','已生成')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));a.download='Enerstay-Plan-'+currency+'-'+t('EN','ZH')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg.textContent=t('Ready','已生成')
  }catch{msg.textContent=t('Please retry or download individual PDFs.','请重试，或下载单课 PDF。')}finally{save.disabled=false}
 }
 save.onclick=pdf;

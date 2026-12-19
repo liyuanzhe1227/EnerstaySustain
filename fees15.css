@@ -1,0 +1,32 @@
+body.academy-page main .counts12{display:grid;grid-template-columns:1.6fr 1fr auto;align-items:center;gap:24px;padding:24px 0}
+body.academy-page main .counts12>div{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap}
+body.academy-page main .counts12 b{flex-basis:100%;font-size:16px}
+body.academy-page main .counts12 a{font-size:15px}
+body.academy-page main .counts12>div:last-child a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border:1px solid #b9cbc1;border-radius:6px}
+body.academy-page main .counts12 small{flex-basis:100%;line-height:1.4}
+body.academy-page main .feehead15{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 16px}
+body.academy-page main .feehead15 :is(h1,h2,.money13){margin:0}
+body.academy-page main .feehead15 .money13{flex-wrap:nowrap;flex:none}
+body.academy-page main .feehead15 .eyeline{margin:0}
+body.academy-page main .course8 .feehead15{margin-bottom:8px}
+body.academy-page main .subtotal15{font-size:16px;font-weight:650;color:#194f3d;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+body.academy-page main #picks10 span{max-width:100%;overflow-wrap:anywhere}
+body.academy-page main .amount8 [data-myr]{font:inherit;color:inherit;display:inline}
+@media(max-width:1100px){
+ body.academy-page main .counts12{grid-template-columns:1fr auto;gap:12px 24px}
+ body.academy-page main .counts12>div:last-child{grid-area:1/2/3/3}
+ body.academy-page main .counts12 small{flex-basis:auto}
+}
+@media(max-width:760px){
+ body.academy-page main .counts12{grid-template-columns:1fr;gap:16px}
+ body.academy-page main .counts12>div:last-child{grid-area:auto}
+ body.academy-page main .counts12>div:last-child a{width:100%}
+ body.academy-page main .counts12>div{gap:5px 14px}
+ body.academy-page main .feehead15{gap:10px}
+}
+@media(min-width:1101px){
+ body.academy-page main .counts12{grid-template-columns:1.46fr 1.1fr auto;align-items:start}
+ body.academy-page main .counts12>div:last-child{align-self:center}
+ body.academy-page main .counts12 small{flex-basis:auto}
+ body.academy-page main .counts12>div:nth-child(2){column-gap:12px}
+}
