@@ -30,3 +30,24 @@ body.academy-page main .amount8 [data-myr]{font:inherit;color:inherit;display:in
  body.academy-page main .counts12 small{flex-basis:auto}
  body.academy-page main .counts12>div:nth-child(2){column-gap:12px}
 }
+#classroom .flow16,#classroom .courses16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:24px 0;padding:0;list-style:none}
+#classroom .flow16 li{border:0;position:relative;display:block;margin:0;padding:0}
+#classroom .flow16 i{display:grid;place-items:center;width:38px;height:38px;background:#185b49;color:white;font:inherit;font-weight:700;border-radius:50%}
+#classroom .flow16 li:not(:last-child):before,#classroom .flow16 li:not(:last-child):after{position:absolute;content:"";background:none;top:19px;left:50px;right:-10px;height:1px;width:auto;border:0;border-top:1px solid #76a494}
+#classroom .flow16 li:not(:last-child):after{left:auto;width:8px;height:8px;top:15px;border-right:1px solid #76a494;transform:rotate(45deg)}
+#classroom .flow16 h3{margin:12px 0 6px;font-size:19px;line-height:1.35}
+#classroom .flow16 p{margin:0;font-size:16px;line-height:1.55;color:#374b42}
+#classroom .courses16{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+#classroom .courses16 a{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:15px 38px 15px 18px;border:1px solid #d2ddd6;border-radius:8px;background:white;text-decoration:none;color:#185b49}
+#classroom .courses16 a:hover,#classroom .courses16 a:focus-visible{background:#e9f3ee;border-color:#185b49}
+#classroom .courses16 a:after{position:absolute;content:"";width:8px;height:8px;right:18px;top:calc(50% - 4px);border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#classroom .courses16 small{color:#405449;font-size:14px;font-weight:500}
+@media(max-width:900px){
+ #classroom .flow16,#classroom .courses16{grid-template-columns:1fr;gap:16px}
+ #classroom .flow16 li{display:flex;gap:16px}
+ #classroom .flow16 i{flex:none}
+ #classroom .flow16 h3{margin-top:2px}
+ #classroom .flow16 li:not(:last-child):before{top:44px;bottom:-9px;left:19px;height:auto;border-left:1px solid #76a494;border-top:none}
+ #classroom .flow16 li:not(:last-child):after{left:15px;top:auto;bottom:-8px;transform:rotate(135deg)}
+ #classroom .courses16{gap:8px}
+}

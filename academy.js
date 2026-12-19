@@ -192,9 +192,6 @@ if(!form){
  sync();toggle.addEventListener('click',e=>{sync();e.stopImmediatePropagation()},true);
 }else{
  toggle.addEventListener('click',e=>e.preventDefault(),true);
- const tab=el('classroom').querySelector('.tabs12'),buttons=[...tab.children];
- const show=b=>buttons.forEach(a=>{a.setAttribute('aria-pressed',a===b);el(a.getAttribute('aria-controls')).hidden=a!==b});
- tab.hidden=false;buttons.forEach(b=>b.onclick=()=>show(b));show(buttons[0]);
  const identity=el('audience11');
  function fields(){
  for(const [parent,visible] of [['size12',identity.value!=='individual'],['school12',identity.value==='school']]){
