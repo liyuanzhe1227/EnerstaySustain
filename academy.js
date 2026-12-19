@@ -1,7 +1,7 @@
 const opts={"route": {"audit": ["Become an internal auditor", "成为内审员"], "carbon": ["Carbon accounting & MRV", "碳核算与 MRV"], "cpa": ["Singapore carbon pricing", "新加坡碳定价合规"], "cbam": ["CBAM export readiness", "CBAM 出口合规"], "esg": ["ESG & reporting", "ESG 与报告"], "safety": ["Workplace safety", "职业安全健康"], "study": ["China–Singapore study", "中新研学"]}, "topic": {"audit": "Management systems & audit|管理体系与审核", "carbon": "Carbon & climate|碳管理与气候", "cpa": "Singapore carbon pricing|新加坡碳定价 CPA", "product": "Products & life cycles|产品与全生命周期", "esg": "ESG, reporting & procurement|ESG、报告与采购", "safety": "Workplace safety & health|职业安全健康", "industry": "Industry & technology|行业与技术", "study": "Study programmes|研学与游学"}, "mode": {"online": "Self-paced|在线自学", "public": "Public class|公开班", "team": "In-house|企业内训", "study": "Study programme|研学"}, "level": {"start": "Foundation|基础", "practice": "Applied|实务", "advanced": "Professional|专业"}, "partner": {"apex": "Apex Nexus|Apex Nexus", "iase": "IASE|IASE", "applus": "Applus+ Assurance Beijing|Applus+ Assurance Beijing", "sp": "Singapore Polytechnic|Singapore Polytechnic", "cumt": "CUMT|CUMT", "siso": "SISO|SISO", "bwg": "BWG Academy|BWG Academy", "nexus": "One Nexus|One Nexus", "aei": "Asia Education Institution|Asia Education Institution"}, "role": {"work": "Professionals|职场人士", "team": "Team training|企业内训", "school": "Students & faculty|学生和老师"}, "goal": {"cert": "Certificate|了解证书路径", "project": "Deliver a project|做项目", "trend": "Explore a topic|了解趋势"}, "time": {"online": "Self-paced online|线上自学", "short": "1–2 days|短期 1–2 天", "long": "3 days or more|长期 3 天以上"}},paths={"audit": ["AUD", "EMS", "QM", "OH"], "carbon": ["GHG", "PCF", "LCA", "CERT"], "cpa": ["CPA1", "CPA2", "CPA3"], "cbam": ["CBAM", "APM", "APD", "APQ"], "esg": ["ESG", "ISB1", "ISB2", "REP"], "safety": ["OH", "WSHO"], "study": ["IMM", "IMM9"]};
 const el=id=>document.getElementById(id),root=document.documentElement,params=new URLSearchParams(location.search),store='enerstay-language-v3';
 function read(k){try{return localStorage.getItem(k)}catch{}}
-let zh=(params.get('lang')||root.dataset.edition||read(store))==='zh',counts=null,picked=false;
+let zh=(root.dataset.edition||params.get('lang')||read(store))==='zh',counts=null,picked=false;
 const t=(a,b)=>zh?b:a, cards=[...(el('cards')?.content||document).querySelectorAll('.catalogitem')],byKey=k=>cards.find(a=>a.dataset.id===k);
 opts.route.assurance=['Verification & assurance','核查与鉴证'];paths.assurance=['VER','CAS'];
 const keys=['topic','route','mode','level','partner'],lib=el('query');
@@ -58,12 +58,12 @@ function rank(){
 }
 function language(){
  document.querySelectorAll('.'+t('en','zh')+'[data-other]').forEach(x=>{x.innerHTML=x.dataset.other;x.removeAttribute('data-other')});
- root.lang=t('en','zh-CN');try{renderLanguage(t('en','zh'))}catch{};document.title=(el('quiz')?t('Audit, carbon, ESG and safety training','审核、碳管理、ESG 与职业安全培训'):document.querySelector('h1 .'+t('en','zh')).textContent)+' | Enerstay Academy';
+ root.lang=t('en','zh-CN');try{renderLanguage(t('en','zh'))}catch{};document.title=(el('quiz')?t('Audit, carbon, ESG and safety training','审核、碳管理、ESG 与职业安全培训'):document.querySelector('h1 .'+t('en','zh')).textContent);
  for(const [k,o] of Object.entries(opts)){const e=el(k);if(!e)continue;let v=e.options.length?e.value:params.get(k);e.replaceChildren();if(lib)e.add(new Option(t('All','全部'),''));for(let [key,label] of Object.entries(o)){if(typeof label==='string')label=label.split('|');e.add(new Option(t(...label),key))}if(Object.hasOwn(o,v))e.value=v}
  filter();if(picked)recommend();rank()
 }
 if(lib){lib.value=params.get('q')||'';lib.oninput=()=>filter(true);keys.forEach(k=>el(k).onchange=()=>filter(true));el('reset').onclick=()=>{lib.value='';keys.forEach(k=>el(k).value='');filter(true)};el('filters').onclick=()=>document.querySelector('.drawer').classList.add('open');el('done').onclick=()=>document.querySelector('.drawer').classList.remove('open')}
-if(el('quiz')){el('recommend').onclick=recommend;for(let k of ['time','role','goal'])el(k).onchange=()=>{if(picked)recommend()};if(location.hash==='#roles')location.replace('/academy-partners.html#roles');document.querySelectorAll('a[href$="#roles"]').forEach(a=>a.onclick=()=>el('roles').open=true)}
+if(el('quiz')){el('recommend').onclick=recommend;for(let k of ['time','role','goal'])el(k).onchange=()=>{if(picked)recommend()};if(location.hash==='#roles')location.replace('/'+root.dataset.edition+'/academy-partners/#roles');document.querySelectorAll('a[href$="#roles"]').forEach(a=>a.onclick=()=>el('roles').open=true)}
 el('lang').onclick=()=>{zh=!zh;language();const u=new URL(location.href);u.searchParams.set('lang',t('en','zh'));history.replaceState(null,'',u)};
 language();try{localStorage.setItem(store,t('en','zh'))}catch{}
 el('lang').addEventListener('click',()=>{try{localStorage.setItem(store,t('en','zh'))}catch{}})
@@ -91,7 +91,7 @@ document.addEventListener('click',async e=>{
 })
 if(el('quiz')){
  const legacy={'#online-learning':'mode=online','#carbon-mrv':'route=carbon','#iase-programmes':'partner=iase','#cpa-programmes':'route=cpa','#industry-practice':'topic=industry','#markets-immersion':'route=study','#collaboration':'partner=applus','#sp-programmes':'partner=sp','#study-programmes':'route=study','#bwg-programmes':'partner=bwg','#wsh-professional-community':'topic=safety','#academy-catalog':'','#standards-lineage':'q=14068'};
- if(Object.hasOwn(legacy,location.hash))location.replace('/course-library.html?'+legacy[location.hash])
+ if(Object.hasOwn(legacy,location.hash))location.replace('/'+root.dataset.edition+'/course-library/?'+legacy[location.hash])
 }
 const pickedCourse=params.get('course'),src=params.get('src');
 const cleanCode=v=>/^[A-Za-z0-9-]{1,40}$/.test(v||'')?v:'';
@@ -103,7 +103,7 @@ if(form){
  form.addEventListener('submit',()=>form.elements.recent_pdf.value=lastPDF());
  document.querySelectorAll('a[href="training.html#register"]').forEach(a=>a.setAttribute('href','#register'));
 }
-if(src)document.querySelectorAll('a[href*="training.html?course="]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('src',cleanCode(src));a.href=u.href});
+if(src)document.querySelectorAll('a[href*="/training/?course="]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('src',cleanCode(src));a.href=u.href});
 document.querySelectorAll('a[href*="downloads/guides/"]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('academy-recent-pdf',a.pathname.split('/').pop())}catch{}}));
 function guideLanguage(){
  document.querySelectorAll('a[data-guide]').forEach(a=>{a.href='/downloads/guides/'+a.dataset.guide+'-'+t('EN','ZH')+'.pdf';a.hreflang=t('en','zh')})
@@ -182,3 +182,41 @@ if(el('audience11')){
  el('lang').addEventListener('click',edition11);
  edition11()
 }
+
+(()=>{
+const toggle=el('lang'),lang=()=>t('en','zh');
+if(!form){
+ const sync=()=>{let url=new URL(location.href);url.pathname=url.pathname.replace(/^\/(zh|en)\//,'/'+t('zh','en')+'/');url.searchParams.delete('lang');toggle.href=url.href};
+ sync();toggle.addEventListener('click',e=>{sync();e.stopImmediatePropagation()},true);
+}else{
+ toggle.addEventListener('click',e=>e.preventDefault(),true);
+ const tab=el('classroom').querySelector('.tabs12'),buttons=[...tab.children];
+ const show=b=>buttons.forEach(a=>{a.setAttribute('aria-pressed',a===b);el(a.getAttribute('aria-controls')).hidden=a!==b});
+ tab.hidden=false;buttons.forEach(b=>b.onclick=()=>show(b));show(buttons[0]);
+ const identity=el('audience11');
+ function fields(){
+ for(const [parent,visible] of [['size12',identity.value!=='individual'],['school12',identity.value==='school']]){
+  const field=el(parent);field.hidden=!visible;field.querySelector('input').disabled=!visible
+ }}
+ identity.addEventListener('change',fields);document.querySelector('.team9').addEventListener('click',fields);fields();
+ function update(){
+ const ll=lang();
+ for(const a of [...document.querySelectorAll('a[href]'),...el('cards').content.querySelectorAll('a[href]')]){
+  let h=a.getAttribute('href');
+  if(h.startsWith('mailto:')&&h.includes('subject=')){a.href=h.split('?')[0]+'?subject='+encodeURIComponent(t('Training enquiry','培训咨询')+' · Enerstay Academy');continue}
+  if(h.startsWith('#')||a.origin!==location.origin||a===toggle)continue;
+  let u=new URL(a.href);
+  if(/^\/(en|zh)\//.test(u.pathname))u.pathname=u.pathname.replace(/^\/(en|zh)\//,'/'+ll+'/');
+  else if(/^\/(courses\/[^/]+|training|course-library|academy-guides|academy-partners)\.html$/.test(u.pathname))u.pathname='/'+ll+'/'+u.pathname.slice(1,-5)+'/';
+  else if(u.pathname.endsWith('.html')||u.pathname.endsWith('/'))u.searchParams.set('lang',ll);
+  a.href=u.href
+ }
+ toggle.href='/'+t('zh','en')+'/training/'+location.search+location.hash;
+ toggle.setAttribute('aria-label',t('切换到中文','Switch to English'));
+ document.querySelector('.catalog-hero-media img').alt=t('A presenter leads a workshop with learners at shared tables','讲师在工作坊中与学员交流');
+ document.querySelector('#credential-example img').alt=t('Redacted sample certificate','课程证书脱敏示例');
+ form.elements._subject.value=t('Academy intake enquiry','学院课程咨询')
+ }
+ update();toggle.addEventListener('click',update)
+}
+})();

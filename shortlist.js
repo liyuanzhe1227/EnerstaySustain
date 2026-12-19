@@ -17,7 +17,7 @@ function sync(){
  items.sort((a,b)=>order10.indexOf(a.dataset.pick)-order10.indexOf(b.dataset.pick));
  list10.replaceChildren();
  enquire10.hidden=!vals().length;
- enquire10.href='training.html?lang='+t('en','zh')+'&courses='+vals().join(',')+'#register';
+ enquire10.href='/'+t('en','zh')+'/training/?courses='+vals().join(',')+'#register';
  enquire10.textContent=t('Enquire about selected courses','咨询所选课程');
  for(const item of items.filter(x=>x.checked)){
  const k=item.dataset.pick,v=menu[k],a=document.createElement('a'),span=document.createElement('span'),b=document.createElement('button');
@@ -34,7 +34,7 @@ async function pdf(){
  let keys=vals(),lang=zh?1:0;if(!keys.length)return;
  save.disabled=true;msg.textContent=t('Preparing…','正在生成…');
  try{
- if(!window.PDFLib)await new Promise((done,fail)=>{const s=document.createElement('script');s.src='academy-pdf.min.js';s.onload=done;s.onerror=fail;document.head.append(s)});
+ if(!window.PDFLib)await new Promise((done,fail)=>{const s=document.createElement('script');s.src='/academy-pdf.min.js';s.onload=done;s.onerror=fail;document.head.append(s)});
  const doc=await PDFLib.PDFDocument.create();doc.setTitle(t('My Enerstay learning plan','我的 Enerstay 学习清单'));
  let days=0,end=0,lessons=0,unknown=0,prices={},missing=0;
  for(let k of keys){const v=menu[k];let m=v.duration[0].match(/^(\d+)(?:–(\d+))? (days?|lessons)/);if(!m)unknown++;else if(m[3]==='lessons')lessons+=+m[1];else{days+=+m[1];end+=+(m[2]||m[1])}
@@ -53,7 +53,7 @@ async function pdf(){
  const cover=await doc.embedPng(cv.toDataURL());doc.addPage([595,842]).drawImage(cover,{width:595,height:842,x:0,y:0})}
  for(let i=0;i<keys.length;i+=4){
  const chunk=keys.slice(i,i+4);
- const docs=await Promise.all(chunk.map(async k=>{const f=await fetch(menu[k].pdf[lang]);if(!f.ok)throw Error();return PDFLib.PDFDocument.load(await f.arrayBuffer())}));
+ const docs=await Promise.all(chunk.map(async k=>{const f=await fetch('/'+menu[k].pdf[lang]);if(!f.ok)throw Error();return PDFLib.PDFDocument.load(await f.arrayBuffer())}));
  for(const src of docs)doc.addPage((await doc.copyPages(src,[0]))[0]);
  msg.textContent=t('Preparing ','正在合并 ')+(i+chunk.length)+' / '+keys.length
  }

@@ -1,0 +1,1 @@
+(()=>{let u=new URL(location.href),lang=u.searchParams.get('lang');try{lang=lang||localStorage.getItem('enerstay-language-v3')}catch{} u.pathname='/'+(lang==='zh'?'zh':'en')+'/'+document.documentElement.dataset.page+'/';u.searchParams.delete('lang');location.replace(u.href)})();
