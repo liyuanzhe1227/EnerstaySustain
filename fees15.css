@@ -59,3 +59,12 @@ body.academy-page main .amount8 [data-myr]{font:inherit;color:inherit;display:in
 #classroom .steps17[open] summary::before{content:"−"}
 #classroom .steps17 summary::after{content:none}
 #classroom .steps17 .flow16{margin:12px 0 0}
+body.academy-page main #learning-routes .feehead15{margin-bottom:6px}
+body.academy-page main #learning-routes .market18{margin:0 0 16px;color:#4c6056;font-size:14px;line-height:1.55}
+body.academy-page main .routes8 td:first-child :is(.popular8,.badge12){display:block;width:fit-content;max-width:100%;margin:6px 0 0;padding:3px 8px;font-size:13px;line-height:1.45;font-weight:600;color:#185441;background:#e4eee8;border-radius:5px}
+@media(min-width:1041px){
+ body.academy-page main .home8 .routes8 :is(th,td){padding-inline:12px;text-align:left;vertical-align:top}
+ body.academy-page main .home8 .routes8 :is(th,td):nth-child(-n+2){line-height:1.5}
+ body.academy-page main .home8 .routes8 td:first-child strong{display:block}
+ body.academy-page main .home8 .routes8 td:first-child .fit14 summary{justify-content:flex-start;text-align:left}
+}
