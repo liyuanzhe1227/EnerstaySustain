@@ -137,3 +137,21 @@ body.academy-page main .people9 a{color:white;font-size:15px;text-decoration:und
 .dates8 th:first-child{width:50%}.dates8 th:nth-child(2){width:20%}.dates8 th:nth-child(3){width:auto}
 @media(max-width:760px){body.academy-page main .dates8 td:last-child>div{font-weight:700;color:var(--accent8)}.dates8 td:nth-child(2){display:none}.people9{gap:5px 16px}}
 @media(max-width:960px){body.academy-page main .info8{display:grid;grid-template-columns:1fr auto;gap:8px 12px}.info8>span{grid-column:1/-1;grid-row:2;font-weight:450;line-height:1.65}.info8>a:last-child{grid-area:1/2}}
+.head10,.guides10 a,#picks10 span,#picks10{display:flex;align-items:center;gap:12px}
+.head10{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+body.academy-page main .head10 h2{margin:0}
+.guides10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.academy-page main .guides10 a{background:white;border:var(--edge8);border-radius:9px;padding:20px;align-items:start;flex-direction:column;text-decoration:none;color:#152a22;gap:6px}
+.guides10 strong{font-size:19px}.guides10 small,.head10 a{color:var(--accent8);font-size:15px;font-weight:650}.guides10 small{margin-top:auto;padding-top:8px}
+body.academy-page main .guides10 a:hover{border-color:var(--accent8)}
+.home8 #register{padding-top:36px}
+#picks10{flex-wrap:wrap;margin:12px 0 22px;gap:8px}
+#picks10:empty{display:none}
+#picks10 span{background:#e5efe8;border-radius:6px;padding-left:12px;font-size:15px}
+#picks10 button{min-width:44px;background:transparent;color:#184837;font-size:22px;padding:4px}
+body.academy-page main .card7>.choose{display:flex;align-items:center;gap:7px;font-size:15px;min-height:44px;cursor:pointer;margin:0}
+.card7>.choose input{width:18px;height:18px}
+.act8 .cta{order:-1}.add10{color:#185b49;font-weight:650}
+@media(max-width:700px){.guides10{grid-template-columns:1fr;gap:10px}body.academy-page main .guides10 a{padding:15px}.home8 #register{padding-top:24px}}
+.ask10:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--accent8);margin-bottom:12px;text-decoration:underline;text-underline-offset:4px}
+#picks10:not(:empty){margin-bottom:2px}

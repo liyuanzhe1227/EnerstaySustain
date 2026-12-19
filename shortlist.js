@@ -5,9 +5,27 @@ const vals=()=>items.filter(x=>x.checked).map(x=>x.dataset.pick);
 const storeName='enerstay-plan-v1';
 let saved=[];try{saved=JSON.parse(localStorage.getItem(storeName)||'[]')}catch{}
 const bundles9={"audit": ["AUD", "EMS"], "carbon": ["GHG", "PCF", "CERT"], "cpa": ["CPA1", "CPA2", "CPA3"], "cbam": ["CBAM"], "esg": ["ESG", "ISB1", "ISB2"], "safety": ["OH", "WSHO"], "assurance": ["VER", "CAS"], "study": ["IMM"]};const key9=params.get('bundle')||params.get('route');const add=params.get('pick')==='path'&&Object.hasOwn(bundles9,key9)?bundles9[key9]:[];
+const one=params.get('add');
+if(one&&items.some(x=>x.dataset.pick===one))add.push(one);
 for(const item of items)item.checked=(Array.isArray(saved)&&saved.includes(item.dataset.pick))||add.includes(item.dataset.pick);
-if(add.length){const url=new URL(location.href);url.searchParams.delete('pick');history.replaceState(null,'',url)}
-function sync(){try{localStorage.setItem(storeName,JSON.stringify(vals()))}catch{}
+if(add.length){const url=new URL(location.href);url.searchParams.delete('pick');url.searchParams.delete('add');url.searchParams.delete('bundle');history.replaceState(null,'',url)}
+const enquire10=document.createElement('a');enquire10.className='ask10';el('mylist').after(enquire10);
+const list10=document.createElement('div');list10.id='picks10';el('mylist').after(list10);
+let order10=[...new Set([...(Array.isArray(saved)?saved:[]),...add])];
+function sync(){
+ order10=[...new Set([...order10.filter(k=>items.some(i=>i.checked&&i.dataset.pick===k)),...vals()])];
+ items.sort((a,b)=>order10.indexOf(a.dataset.pick)-order10.indexOf(b.dataset.pick));
+ list10.replaceChildren();
+ enquire10.hidden=!vals().length;
+ enquire10.href='training.html?lang='+t('en','zh')+'&courses='+vals().join(',')+'#register';
+ enquire10.textContent=t('Enquire about selected courses','咨询所选课程');
+ for(const item of items.filter(x=>x.checked)){
+ const k=item.dataset.pick,v=menu[k],a=document.createElement('a'),span=document.createElement('span'),b=document.createElement('button');
+ a.href=item.closest('article').querySelector('h3 a').href;
+ a.textContent=v.name[zh?1:0];b.textContent='×';b.setAttribute('aria-label',t('Remove ','移除')+a.textContent);
+ b.onclick=()=>{item.checked=false;sync()};span.append(a,b);list10.append(span)
+ }
+try{localStorage.setItem(storeName,JSON.stringify(vals()))}catch{}
 for(const el of document.querySelectorAll('.listing [data-pick]')){el.closest('.catalogitem').classList.toggle('picked7',el.checked);el.closest('.card7').querySelector('summary').dataset.selected=el.checked?'✓ ':''}
 let n=vals().length;el('selected').textContent=t(n+' selected','已选 '+n+' 门');save.disabled=!n;msg.textContent=''}
 el('lang').addEventListener('click',sync);items.forEach(x=>x.onchange=sync);el('wipe').onclick=()=>{items.forEach(x=>x.checked=false);sync()};sync();

@@ -134,3 +134,24 @@ if(form){
 if(location.hash==='#quiz'&&el('quiz'))el('quiz').open=true;
 if(location.hash==='#credential-example'&&el('credential-example'))el('credential-example').open=true;
 document.querySelector('.team9')?.addEventListener('click',()=>{if(!form.elements.course.value){form.elements.course.value=t('In-house training quote','企业内训报价');form.elements.course.dispatchEvent(new Event('input'))}});
+
+if(form)el('lang').addEventListener('click',()=>{
+ const field=form.elements.course;
+ const c=cards.find(card=>[...card.querySelectorAll('h3 span')].some(x=>x.textContent.trim()===field.value.trim()));
+ if(c){field.value=c.querySelector('h3 .'+t('en','zh')).textContent;field.dispatchEvent(new Event('input'))}
+});
+if(lib)for(const label of document.querySelectorAll('.listing .choose')){
+ const box=label.closest('.card7');box.append(label)
+}
+
+if(form&&params.has('courses')){
+ const selected10=[...new Set(params.get('courses').split(','))].map(byKey).filter(Boolean);
+ if(selected10.length){
+ const input=form.elements.course;
+ const names=()=>selected10.map(c=>c.querySelector('h3 .'+t('en','zh')).textContent.trim()).join(' / ');
+ let value=names();input.value=value;
+ const codes=()=>{if(input.value===value)form.elements.course_code.value=selected10.map(c=>c.querySelector('.eyeline').textContent.split('·')[0].trim()).join(',')};
+ codes();input.addEventListener('input',codes);form.addEventListener('submit',codes);
+ el('lang').addEventListener('click',()=>{if(input.value===value){value=names();input.value=value;codes()}});
+ }
+}
