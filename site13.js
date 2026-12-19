@@ -8,22 +8,20 @@
  sync();window.addEventListener('hashchange',sync);window.addEventListener('pageshow',sync);toggle.addEventListener('pointerdown',sync);
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
  if(!document.querySelector('.routes8'))return;
- const saved=new WeakMap();let currency='SGD';
+ let currency='SGD';
+ try{if(sessionStorage.getItem('academy-fees')==='MYR')currency='MYR'}catch{}
  function prices(){
-  for(const el of document.querySelectorAll('.routes8 td:nth-child(4),.dates8 td:last-child')){
-   const nodes=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-   while(nodes.nextNode()){
-    const x=nodes.currentNode;if(!saved.has(x))saved.set(x,x.data);
-    x.data=saved.get(x).replace(/(SGD [\d,–]+)\s*\/\s*(MYR [\d,–]+)/g,currency==='SGD'?'$1':'$2')
-   }
+  for(const el of document.querySelectorAll('[data-myr]:not([data-other])')){
+   const price=el.dataset[currency.toLowerCase()];
+   if(el.lastChild?.nodeType===Node.TEXT_NODE)el.lastChild.data=price;
   }
   for(const b of document.querySelectorAll('.money13 button'))b.setAttribute('aria-pressed',String(b.textContent===currency));
-  for(const p of document.querySelectorAll('.money13 span'))p.textContent=cn()?'仅以新元或欧元报价的课程保留原币种。':'SGD-only and EUR fees stay in their original currency.';
+  for(const p of document.querySelectorAll('.money13 span'))p.textContent=cn()?'显示币种':'Show fees in';
   for(const img of document.querySelectorAll('[data-preview]'))img.src='/assets/preview-'+img.parentNode.dataset.guide+'-'+(cn()?'zh':'en')+'.webp'
  }
  for(const table of document.querySelectorAll('.routes8,#dates > .dates8')){
   const row=document.createElement('div');row.className='money13';row.append(document.createElement('span'));
-  for(const code of ['SGD','MYR']){const b=document.createElement('button');b.type='button';b.textContent=code;b.onclick=()=>{currency=code;prices()};row.append(b)}
+  for(const code of ['SGD','MYR']){const b=document.createElement('button');b.type='button';b.textContent=code;b.onclick=()=>{currency=code;try{sessionStorage.setItem('academy-fees',code)}catch{}prices()};row.append(b)}
   table.before(row)
  }
  prices();toggle.addEventListener('click',prices)
