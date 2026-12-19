@@ -27,7 +27,7 @@
  if(!ref){phase='empty';paint();return}phase='loading';paint();
  try{
  const key=await digest(enc.encode('enerstay-statement-v1:'+ref));
- const res=await fetch('statement-index.json?ts='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+ const res=await fetch('/statement-index.json?ts='+Date.now(),{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Error();
  const json=await res.json();if(token!==sequence)return;
  if(json.version!==1||!json.entries)throw Error();

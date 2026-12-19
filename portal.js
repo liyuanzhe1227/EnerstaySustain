@@ -13,7 +13,7 @@ if(summary){
  const dock=document.querySelector('.mobile.dock'),hero=document.querySelector('.catalog-hero');
  if(dock&&hero)new IntersectionObserver(([entry])=>dock.classList.toggle('ready',entry.boundingClientRect.bottom<0)).observe(hero);
  const lang=new URLSearchParams(location.search).get('lang');
- if(['en','zh'].includes(lang)&&typeof renderLanguage==='function'&&!document.body.classList.contains('academy-page'))renderLanguage(lang)
+ if(!document.documentElement.dataset.edition&&['en','zh'].includes(lang)&&typeof renderLanguage==='function'&&!document.body.classList.contains('academy-page'))renderLanguage(lang)
 })();
 (()=>{
  const ref=document.querySelector('#statement-ref'),mail=document.querySelector('#check-mail');

@@ -3600,17 +3600,15 @@ function renderLanguage(language) {
       option.dataset.active = String(option.dataset.langOption === language);
     });
   } else if (toggle) {
-    toggle.textContent = language === "zh" ? "EN" : "中";
+    toggle.textContent = language === "zh" ? "English" : "中文";
   }
   document.querySelectorAll('[data-en][data-zh]').forEach(node => {
     node.textContent = node.dataset[language];
   });
-  localStorage.setItem(languageStorageKey, language);
+  try{localStorage.setItem(languageStorageKey, language)}catch{}
 }
 
-toggle.addEventListener("click", () => {
-  renderLanguage(activeLanguage === "zh" ? "en" : "zh");
-});
+
 
 menuToggle?.addEventListener("click", () => {
   const isOpen = siteHeader?.classList.toggle("nav-open") || false;
@@ -3629,7 +3627,7 @@ document.querySelectorAll("[data-order-link]").forEach((link) => {
     const productSelect = document.querySelector('select[name="product"]');
     const productName = link.dataset.product;
     if (!productSelect || !productName) return;
-    const matchingOption = Array.from(productSelect.options).find((option) => option.textContent.startsWith(productName));
+    const matchingOption = Array.from(productSelect.options).find((option) => option.value.startsWith(productName)||option.textContent.startsWith(productName));
     if (matchingOption) productSelect.value = matchingOption.value;
   });
 });
@@ -3859,7 +3857,7 @@ Object.assign(translations.zh,{
 });
 Object.assign(translations.en,{"standards.logo.nea": "Carbon Pricing Act reporting and verification.", "standards.logo.edb": "Resource-efficiency grant evidence and endorsement.", "focus.sgls.copy": "Green Label certification administered by SEC.", "focus.nea.link": "NEA programme requirements", "focus.edb.link": "EDB programme information", "focus.sgls.link": "SGLS application pathway"});
 Object.assign(translations.zh,{"standards.logo.nea": "碳定价法排放报告与核查要求。", "standards.logo.edb": "资源效率资助项目的证据与背书要求。", "focus.sgls.copy": "由 SEC 管理的产品绿色标签认证。", "focus.nea.link": "NEA 项目要求", "focus.edb.link": "EDB 项目信息", "focus.sgls.link": "SGLS 申请路径"});
-renderLanguage(localStorage.getItem(languageStorageKey) || "en");
+renderLanguage(document.documentElement.dataset.edition || "en");
 
 // Keep the printable checklist compatible with the script policy.
 document.querySelector("[data-print-checklist]")?.addEventListener("click", () => window.print());

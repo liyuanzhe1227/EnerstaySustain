@@ -8,18 +8,19 @@ const keys=['topic','route','mode','level','partner'],lib=el('query');
 let expanded8=false;
 const courses8=['OH','QM','GHG','CBAM','PCF','EMS','AUD','EPD','LCA','CPA1','CERT','VER','ESG','ISB1','WSHO','REP','AI','IMM'];
 const top8=()=>cards.filter(a=>counts?.[a.dataset.slug]>0&&!['SISO','BWG'].includes(a.dataset.id)).sort((a,b)=>counts[b.dataset.slug]-counts[a.dataset.slug]).slice(0,18);
+let matches=(params.get('match')||'').split(',').filter(id=>cards.some(a=>a.dataset.id===id));
 function filter(save=false){
  if(!lib)return;
  const tidy=s=>s.toLowerCase().replace(/[\s/._:-]/g,'');
- let n=0,order=paths[el('route').value],active=keys.some(k=>el(k).value)||lib.value.trim();
+ let n=0,order=paths[el('route').value],active=matches.length||keys.some(k=>el(k).value)||lib.value.trim();
  const front=[...new Set([...top8().map(a=>a.dataset.id),...courses8,...cards.map(a=>a.dataset.id)])];
  for(const a of cards){
   const index=front.indexOf(a.dataset.id);
-  a.hidden=keys.some(k=>el(k).value&&!a.dataset[k].split(' ').includes(el(k).value))||!tidy(a.dataset.title+' '+a.textContent).includes(tidy(lib.value))||(!active&&!expanded8&&index>=18);
+  a.hidden=matches.length&&!matches.includes(a.dataset.id)||keys.some(k=>el(k).value&&!a.dataset[k].split(' ').includes(el(k).value))||!tidy(a.dataset.title+' '+a.textContent).includes(tidy(lib.value))||(!active&&!expanded8&&index>=18);
   if(!a.hidden)n++;
-  a.style.order=order?order.indexOf(a.dataset.id):index
+  a.style.order=matches.length?matches.indexOf(a.dataset.id):order?order.indexOf(a.dataset.id):index
  }
- el('total').textContent=t(n+' of '+cards.length+' courses','显示 '+n+' / '+cards.length+' 门课程');
+ el('total').textContent=(matches.length?t('Quiz picks · ','测验推荐 · '):'')+t(n+' of '+cards.length+' courses','显示 '+n+' / '+cards.length+' 门课程');
  el('empty').hidden=!!n;el('expand8').hidden=!!active||expanded8;
  if(save){const u=new URL(location.href);for(const k of [...keys,'q']){const v=k==='q'?lib.value:el(k).value;v?u.searchParams.set(k,v):u.searchParams.delete(k)}history.replaceState(null,'',u)}
 }
@@ -35,6 +36,7 @@ function recommend(){
  const why={IMM9:['Develop a student research question over nine days.','用九天完成从研究问题到海报答辩的全过程。'],IMM:['Compare two sites in a short group workshop.','用短期团组工作坊练习两地比较。'],JK:['Use campus data in a short classroom exercise.','用校园数据完成短期实操。'],SCU:['Practise defending your research choices.','适合准备研究展示和答辩。'],EMS:['Practise an environmental audit online, with an exam.','线上练习环境内审，含考试。'],AUD:['Learn sampling and interviews before choosing an audit standard.','先学抽样和访谈，再选体系方向。'],GHG:['Build a reviewable inventory over three days.','三天完成可复核的温室气体清单。'],CERT:['Build a transition plan over five days.','五天完成从核算到转型方案的实操。'],AI:['Explore AI management in short audio lessons.','用音频短课了解 AI 管理体系。'],QUAL:['Evaluate a quality improvement trial at your own pace.','按自己的进度评估改进试点。'],PCF:['Build a product footprint calculation in two days.','用两天完成产品足迹计算。'],OH:['Practise interviews and corrective action review over two days.','两天练习访谈与整改验证。'],QM:['Practise sampling and product traceability over two days.','两天练习抽样和产品追溯。']};
  let arr=[...new Set(list)].slice(0,3).map(k=>{let a=byKey(k);return [a,t('Why it fits · ','推荐理由 · ')+(why[k]?t(...why[k]):a.querySelector('.length8 .'+t('en','zh')).textContent)]});
  draw(el('result'),arr);
+ const open=document.createElement('a');open.href='/'+t('en','zh')+'/course-library/?match='+arr.map(([a])=>a.dataset.id).join(',');open.className='quiz13';open.textContent=t('Compare these courses in the library','在课程库对比推荐课程');el('result').append(open);
  if(goal==='cert'&&time!=='online'){const p=document.createElement('p');p.style.gridColumn='1/-1';p.textContent=t('These match your time. Confirm assessment and issuer before enrolling.','以下符合所选时长。证书类型、考核和颁发方需另行确认。');el('result').prepend(p)}
 }
 function rank(){
@@ -62,7 +64,7 @@ function language(){
  for(const [k,o] of Object.entries(opts)){const e=el(k);if(!e)continue;let v=e.options.length?e.value:params.get(k);e.replaceChildren();if(lib)e.add(new Option(t('All','全部'),''));for(let [key,label] of Object.entries(o)){if(typeof label==='string')label=label.split('|');e.add(new Option(t(...label),key))}if(Object.hasOwn(o,v))e.value=v}
  filter();if(picked)recommend();rank()
 }
-if(lib){lib.value=params.get('q')||'';lib.oninput=()=>filter(true);keys.forEach(k=>el(k).onchange=()=>filter(true));el('reset').onclick=()=>{lib.value='';keys.forEach(k=>el(k).value='');filter(true)};el('filters').onclick=()=>document.querySelector('.drawer').classList.add('open');el('done').onclick=()=>document.querySelector('.drawer').classList.remove('open')}
+if(lib){lib.value=params.get('q')||'';lib.oninput=()=>filter(true);keys.forEach(k=>el(k).onchange=()=>filter(true));el('reset').onclick=()=>{matches=[];const url=new URL(location.href);url.searchParams.delete('match');history.replaceState(null,'',url);lib.value='';keys.forEach(k=>el(k).value='');filter(true)};el('filters').onclick=()=>document.querySelector('.drawer').classList.add('open');el('done').onclick=()=>document.querySelector('.drawer').classList.remove('open')}
 if(el('quiz')){el('recommend').onclick=recommend;for(let k of ['time','role','goal'])el(k).onchange=()=>{if(picked)recommend()};if(location.hash==='#roles')location.replace('/'+root.dataset.edition+'/academy-partners/#roles');document.querySelectorAll('a[href$="#roles"]').forEach(a=>a.onclick=()=>el('roles').open=true)}
 el('lang').onclick=()=>{zh=!zh;language();const u=new URL(location.href);u.searchParams.set('lang',t('en','zh'));history.replaceState(null,'',u)};
 language();try{localStorage.setItem(store,t('en','zh'))}catch{}
