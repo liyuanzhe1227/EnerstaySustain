@@ -155,3 +155,15 @@ body.academy-page main .card7>.choose{display:flex;align-items:center;gap:7px;fo
 @media(max-width:700px){.guides10{grid-template-columns:1fr;gap:10px}body.academy-page main .guides10 a{padding:15px}.home8 #register{padding-top:24px}}
 .ask10:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--accent8);margin-bottom:12px;text-decoration:underline;text-underline-offset:4px}
 #picks10:not(:empty){margin-bottom:2px}
+.home8 .levels11{font-size:16px;line-height:1.65;padding:14px 18px;margin:15px 0;background:#e7eee9;color:#183e31}
+.routes8 th:nth-child(1){width:18%}.routes8 th:nth-child(2){width:12%}.routes8 th:nth-child(3){width:18%}.routes8 th:nth-child(4){width:14%}.routes8 th:nth-child(5){width:11%}.routes8 th:nth-child(6){width:17%}.routes8 th:nth-child(7){width:10%}
+.routes8 .prefix11{display:block;color:var(--accent8)}
+.routes8 td,.routes8 th{padding-inline:8px}
+.home8 .case11{display:inline-block;font-weight:650;margin-top:16px;color:var(--accent8);padding:10px 0}
+#fees>.pair+h2{padding-top:32px}
+#interest select{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;min-height:46px;background:white;color:#142a20;font:inherit}
+@media(min-width:761px) and (max-width:1040px){.routes8,.routes8 tbody{display:block;width:100%}.routes8 thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.routes8 tbody{display:grid;grid-template-columns:1fr 1fr;gap:22px}.routes8 tr{display:block;border-top:var(--edge8);padding:16px 0}.routes8 td{border:0;display:grid;grid-template-columns:112px 1fr;gap:8px;padding:5px}.routes8 td:first-child,.routes8 td:last-child{display:block}.routes8 td:not(:first-child,:last-child) .lbl8{display:block;font-size:14px;color:#536457}}
+body.academy-page main .home8 p:is(.levels11,.note11){max-width:none;width:100%}
+body.academy-page main .logos8 a{background:white}
+body.academy-page main .info8{gap:12px 16px}
+@media(max-width:760px){body.academy-page main .info8{grid-template-columns:1fr 1fr;gap:10px}.info8>a:last-child{grid-area:auto}.info8 a:nth-child(4){grid-row:3;grid-column:1/-1}}
