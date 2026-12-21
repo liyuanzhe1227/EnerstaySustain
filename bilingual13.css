@@ -40,3 +40,8 @@ body.academy-page main .money13 button{font-size:14px}
  body.academy-page main .home8 .routes8 tbody tr{display:flex;flex-direction:column;min-width:0}
  body.academy-page main .home8 .routes8 tbody tr td:nth-child(4){margin-top:auto}
 }
+
+/* Native Chinese/Latin spacing preserves copyable technical identifiers. */
+@supports (text-autospace: normal) {
+  html[lang^="zh"] body { text-autospace: normal; }
+}

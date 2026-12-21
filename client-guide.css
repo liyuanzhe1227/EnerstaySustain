@@ -78,3 +78,21 @@ form label.consent-row a{color:#17634f;text-decoration:underline}
 }
 .guide.collaboration-overview .partner-logo-grid--overview .partner-card{grid-template-rows:68px auto;align-content:center;align-items:center}
 .guide.collaboration-overview .partner-logo-grid--overview .partner-card small{margin:0}
+
+html[lang^="zh"] #home .hero h1,
+html[lang^="zh"] #home .guide h2,
+html[lang^="zh"] #home .guide-cards strong { text-wrap:balance; letter-spacing:normal; }
+html[lang^="zh"] #home .guide-cards strong { line-height:1.45; }
+html[lang^="zh"] #home .guide-cards span { line-height:1.75; }
+html[lang^="zh"] #home .channel-strip>div { grid-auto-rows:1fr; }
+html[lang^="zh"] #meeting-form .form-status:empty {display:none}
+html[lang^="zh"] #meeting-form .form-scheduling-note {line-height:1.65;margin:0}
+html[lang^="zh"] #home .hero h1 .assurance-title {display:inline-block;white-space:nowrap;color:inherit;font:inherit}
+html[lang^="zh"] #meeting-form :is(input:not([type=checkbox]),select) {box-sizing:border-box;height:50px;min-height:50px;width:100%;min-width:0;font-size:16px}
+html[lang^="zh"] #home .contact-direct strong {font-size:16px;line-height:1.55}
+@media(max-width:560px){
+ html[lang^="zh"] #home .contact-cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[lang^="zh"] #home .contact-cta-row .primary{grid-column:1/-1}
+ html[lang^="zh"] #home .contact-cta-row .button{width:100%;padding-inline:8px}
+ html[lang^="zh"] #home .contact-direct a[href^="mailto"] strong{font-size:clamp(13px,3.9vw,16px)}
+}
