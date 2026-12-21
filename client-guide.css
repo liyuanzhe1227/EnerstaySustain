@@ -1,0 +1,30 @@
+.guide{width:min(90%,1180px);margin-inline:auto;padding-block:clamp(24px,3.5vw,52px);scroll-margin-top:112px}
+.guide h2{font-size:clamp(23px,2.4vw,34px);line-height:1.28;margin:0 0 18px;letter-spacing:-.015em}
+.guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.guide-cards a{display:grid;grid-template-rows:auto auto 1fr;align-content:start;gap:10px;background:white;border:1px solid #d5dfdc;border-radius:10px;padding:clamp(18px,2vw,28px);overflow-wrap:anywhere;min-width:0}
+.guide-cards a:hover,.guide-cards a:focus-visible{border-color:#226551}
+.guide-cards small{font-size:13px;line-height:1.5;color:#276452;font-weight:700}
+.guide-cards strong{font-size:20px;line-height:1.35}
+.guide p,.guide-cards span{font-size:16px;line-height:1.65;color:#394c45;margin:6px 0}
+.guide-links{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:16px}
+.guide-links a,.consent-row a{text-decoration:underline;text-underline-offset:4px}
+.guide-links a{font-size:15px;font-weight:650;padding:8px 0}
+.trust-info{border-block:1px solid #cad7d1}
+.guide summary,.partner-more summary{cursor:pointer;font-size:17px;line-height:1.45;font-weight:650;padding:16px 0}
+.guide details{border-top:1px solid #c7d5cf}
+.guide details p{margin:0 0 18px;max-width:76ch}
+.partner-more{margin-top:16px}
+.collaboration-overview .partner-logo-grid.partner-logo-grid--overview{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.collaboration-overview .partner-card .partner-logo-stage{height:80px!important;display:grid;place-items:center;background:white;padding:8px}
+.collaboration-overview .partner-logo-stage img{max-height:64px!important;max-width:100%!important;object-fit:contain}
+form label.consent-row{display:flex!important;align-items:flex-start!important;gap:10px!important;grid-column:1/-1;line-height:1.55;font-size:15px;margin:10px 0}
+form label.consent-row input[type=checkbox]{appearance:auto;width:19px!important;height:19px!important;min-height:0!important;flex:none;margin:3px 0;padding:0}
+#singapore-schemes article strong{overflow-wrap:anywhere;white-space:normal;height:auto;line-height:1.4}
+@media(max-width:950px){.collaboration-overview .partner-logo-grid.partner-logo-grid--overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.collaboration-overview .partner-logo-grid.partner-logo-grid--overview{grid-template-columns:minmax(0,1fr)!important}.guide-cards{gap:12px}.guide-cards strong{font-size:18px}}
+.collaboration-overview .partner-logo-grid.partner-logo-grid--overview{grid-auto-flow:row;grid-auto-columns:auto;scroll-snap-type:none;overflow:visible}
+.collaboration-overview .partner-logo-grid--overview .partner-card{min-height:0;min-width:0;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr);padding:18px}
+.collaboration-overview .partner-card .partner-logo-stage{grid-template-columns:minmax(0,1fr);justify-items:start}
+.collaboration-overview .partner-card .partner-logo-stage img{width:100%;height:100%;object-position:left center}
+form label.consent-row a{color:#17634f;text-decoration:underline}
+.contact form label.consent-row a{color:inherit}
