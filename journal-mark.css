@@ -1,0 +1,4 @@
+main .catalog-hero-content .journal-cover-lockup{display:inline-flex;align-items:center;width:fit-content;max-width:100%;min-width:0;gap:clamp(12px,2vw,24px);padding-bottom:18px;margin:0 0 24px;border-bottom:1px solid #ffffff70;color:white}
+main .journal-cover-lockup .journal-cover-mark{font-size:clamp(34px,10vw,58px);line-height:1;font-weight:800;letter-spacing:-.055em}
+main .journal-cover-lockup .journal-cover-copy{font-size:clamp(10px,3vw,16px);line-height:1.12;text-align:left;letter-spacing:-.025em}
+@media(max-width:560px){main .catalog-hero-content .journal-cover-lockup{padding-bottom:14px;margin-bottom:18px}}
