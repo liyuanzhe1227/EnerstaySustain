@@ -239,3 +239,10 @@ body.academy-page main .rank-links{display:grid;margin-top:14px}
 body.academy-page main .rank-links>a{border-top:1px solid #ddd;display:flex;gap:8px 24px;justify-content:space-between;align-items:center;min-height:52px;padding:12px 0;font-size:16px;color:#171f1c;flex-wrap:wrap}
 .rank-links strong{font-size:14px;color:#235746}
 }
+
+/* Keep the three business lines visible down to the unified menu breakpoint. */
+@media screen and (min-width:1101px) and (max-width:1320px){
+ body .unified.site-header .menu-toggle{display:none}
+ body .unified.site-header .nav{display:flex;grid-column:2;grid-row:1;flex-direction:row;justify-content:flex-end;align-items:center;flex-wrap:nowrap;border:0;padding:0}
+ body .unified.site-header .lang-toggle{grid-column:3;grid-row:1}
+}
