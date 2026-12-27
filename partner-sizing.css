@@ -1,0 +1,16 @@
+/* Keep the same optical size across full cards, allowing for smaller training tiles. */
+#home .guide.collaboration-overview .partner-card .partner-logo-stage img[src$="/singapore-polytechnic.png"],
+.partner-logo-stage img[src$="/singapore-polytechnic.png"],
+.logos8 img[src$="/singapore-polytechnic.png"],
+#organisations .schoolbrand img[src$="/singapore-polytechnic.png"] {
+  max-width: min(76%, 156px) !important;
+  max-height: 35px !important;
+  object-fit: contain;
+  object-position: center;
+  align-self: center;
+  justify-self: center;
+}
+.partner-logo-grid .partner-logo-stage img[src$="/cumt-official.png"] {
+  max-width: min(94%, 194px) !important;
+  max-height: 48px !important;
+}
