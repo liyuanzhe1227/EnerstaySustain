@@ -11,3 +11,28 @@
 #verification-scope .scope-items li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid #d6dfda;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .scope-items b{color:#23624f;min-width:3ch;font-variant-numeric:tabular-nums}
 @media(max-width:760px){#verification-scope .scope-items{grid-template-columns:1fr}#verification-scope summary{line-height:1.55}.scope-head .scope-jump{padding:10px 12px;font-size:14px}}
+
+#credentials .scope-head {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:12px clamp(16px,2.2vw,32px);
+}
+#credentials .sac-site {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  width:clamp(170px,16vw,210px);
+  justify-self:end;
+  text-decoration:none;
+}
+#credentials .sac-site img {display:block;width:100%;height:auto}
+#credentials .sac-site:focus-visible {outline:2px solid #174738;outline-offset:4px}
+@media(max-width:1120px){
+  #credentials .scope-head {grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
+  #credentials .scope-jump {grid-column:1/-1;justify-self:start}
+  #credentials .sac-site {grid-column:2;grid-row:1;width:clamp(108px,32vw,180px)}
+}
+@media(max-width:540px){
+  #credentials .scope-head h2 {font-size:clamp(19px,6.1vw,30px);line-height:1.2;text-wrap:balance}
+  :lang(zh) #credentials .scope-head h2 {font-size:clamp(18px,5.6vw,23px)}
+}
